@@ -1,5 +1,9 @@
 #!/usr/bin/env bash
 # Default 3B-token single-GPU recipe, initialized from scratch. Pass --resume PATH to continue a checkpoint.
+# Group experiment (Track A): PLE_DIM (default 64) and D_FF (default 3072) select the architecture.
+#   candidate: PLE_DIM=80 OUT_DIR=runs/candidate_ple80 bash scripts/train.sh
+#   ablation:  D_FF=3504  OUT_DIR=runs/ablation_ff3504 bash scripts/train.sh
+# When resuming, pass the same PLE_DIM/D_FF as the original run.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 python_bin="${PYTHON:-$PWD/.venv/bin/python}"
@@ -10,6 +14,8 @@ stage1_tokens="${STAGE1_TOKENS:-2100000000}"
 decay_tokens="${DECAY_TOKENS:-900000000}"
 mix_start_tokens="${MIX_START_TOKENS:-1500000000}"
 warmup_tokens="${WARMUP_TOKENS:-10000000}"
+ple_dim="${PLE_DIM:-64}"
+d_ff="${D_FF:-3072}"
 export OMP_NUM_THREADS="${OMP_NUM_THREADS:-4}"
 export TORCHINDUCTOR_COMPILE_THREADS="${TORCHINDUCTOR_COMPILE_THREADS:-4}"
 export PYTHONUNBUFFERED=1
@@ -26,7 +32,7 @@ if (( $# > 0 )); then
     resume=1
     [[ -f "${1#--resume=}" ]] || { echo "Checkpoint not found: ${1#--resume=}" >&2; exit 1; }
   else
-    echo "Usage: GPU_ID=0 OUT_DIR=runs/my_run bash scripts/train.sh [--resume CHECKPOINT]" >&2
+    echo "Usage: GPU_ID=0 OUT_DIR=runs/my_run [PLE_DIM=64] [D_FF=3072] bash scripts/train.sh [--resume CHECKPOINT]" >&2
     exit 2
   fi
 fi
@@ -68,5 +74,6 @@ printf '%s\n' training >"$out_dir/status"
   --sampled-softmax pr360 --full-softmax-at-decay \
   --compile --compile-mode max-autotune-no-cudagraphs \
   --log-interval 10 --eval-interval 250 --eval-sequences 128 --save-interval 1000 --seed 1337 \
+  --ple-dim "$ple_dim" --d-ff "$d_ff" \
   "$@" 2>&1 | tee -a "$out_dir/train.log"
 printf '%s\n' complete >"$out_dir/status"

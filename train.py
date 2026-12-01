@@ -219,6 +219,13 @@ def parse_args():
     p.add_argument("--device", default="auto", help="auto, cuda, mps, cpu, cuda:0, ...")
     p.add_argument("--dtype", choices=["auto", "bf16", "fp16", "fp32"], default="auto")
 
+    # Track A experiment (MiniPLE group): architecture sizes. The defaults are the
+    # unchanged control (PLE 64, FFN 3072); candidate uses --ple-dim 80, ablation --d-ff 3504.
+    p.add_argument("--ple-dim", type=int, default=64,
+                   help="Per-layer embedding size per layer (control: 64)")
+    p.add_argument("--d-ff", type=int, default=3072,
+                   help="FFN hidden width (control: 3072)")
+
     p.add_argument("--seed", type=int, default=1337)
     p.add_argument("--resume", type=Path, default=None)
     return p.parse_args()
@@ -512,8 +519,14 @@ def main():
         cfg = MiniPLEConfig.from_checkpoint(ckpt["model_config"])
         if cfg.vocab_size != vocab_size or cfg.max_seq_len != args.seq_len:
             raise ValueError("Resume vocabulary/context mismatch; keep data and --seq-len unchanged")
+        if (cfg.ple_dim, cfg.d_ff) != (args.ple_dim, args.d_ff):
+            raise ValueError(
+                f"Resume architecture mismatch: checkpoint has ple_dim={cfg.ple_dim}, "
+                f"d_ff={cfg.d_ff}; pass the same --ple-dim/--d-ff (PLE_DIM/D_FF) when resuming"
+            )
     else:
-        cfg = MiniPLEConfig(vocab_size=vocab_size, max_seq_len=args.seq_len)
+        cfg = MiniPLEConfig(vocab_size=vocab_size, max_seq_len=args.seq_len,
+                            ple_dim=args.ple_dim, d_ff=args.d_ff)
     cfg.attn_backend = args.attn
     cfg.loss_backend = args.loss_backend
     cfg.gradient_checkpointing = args.grad_checkpointing
