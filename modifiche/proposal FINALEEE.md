@@ -1,6 +1,6 @@
 # Experiment proposal – MiniPLE Challenge
 
-**Team / authors:** [Name Surname], [Name Surname], [Name Surname], [Name Surname]
+**Team / authors:** [Alessia Manfredi], [Daniela Madonna], [Margherita Guerrieri], [Matteo Schirru]
 
 > This proposal states our hypothesis, our work plan and the control constraints we will respect. Operational values, such as the exact PLE size and the number and length of the runs, are a starting plan. If the pilot runs show that a different value is more sensible or more sustainable with our GPU budget, we will update it and record the change and its reason in the experiment ledger.
 
