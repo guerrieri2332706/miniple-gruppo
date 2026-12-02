@@ -91,6 +91,12 @@ class ControlDefaultsTests(unittest.TestCase):
         self.assertIn('d_ff="${D_FF:-3072}"', launcher)
         self.assertIn('--ple-dim "$ple_dim" --d-ff "$d_ff"', launcher)
 
+    def test_launcher_seed_defaults_to_the_control_seed(self):
+        launcher = (ROOT / "scripts/train.sh").read_text(encoding="utf-8")
+        self.assertIn('seed="${SEED:-1337}"', launcher)
+        self.assertIn('--seed "$seed"', launcher)
+        self.assertNotIn("--seed 1337", launcher)
+
 
 class ChangedSizeModelTests(unittest.TestCase):
     def test_changed_sizes_train_and_round_trip_through_checkpoint_config(self):
