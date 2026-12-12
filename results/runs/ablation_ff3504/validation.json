@@ -1,0 +1,20 @@
+{
+  "checkpoint": "runs/ablation_ff3504/final_l3_mix.pt",
+  "checkpoint_sha256": "dd440b0c3ce5fe7b20bacd411773479171324e94362f4f54d7e69f554b748eb4",
+  "step": 18310,
+  "training_tokens": 2999910400,
+  "loss": 2.997249111533165,
+  "perplexity": 20.030359779195567,
+  "full_vocabulary": true,
+  "sequences": 128,
+  "sequence_length": 2048,
+  "validation_tokens": 262144,
+  "validation_sha256": "cd9b0e5cbf20e45922905d249a1dfe397d66abe886aa622d2632eaeb604e81a8",
+  "tokenizer_sha256": "78025606dd6a505cd74f4b187866bf5540ee83239131aa2f1ddefdfd2e104272",
+  "batch_size": 20,
+  "device": "cuda",
+  "dtype": "torch.bfloat16",
+  "torch_version": "2.8.0+cu128",
+  "attention_backend": "flash",
+  "loss_backend": "liger"
+}

@@ -1,0 +1,50 @@
+\section{Evaluated Approaches}
+\label{sec:approaches}
+
+% Two-column floats are placed here so that they appear at the top of page 2.
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.9\linewidth]{figures/confronto_validazione.pdf}
+  \caption{Scheduled validation CE (full vocabulary) against training tokens. Solid: seed 1337; dashed: seed 1338. Dotted lines: start of the data mixture (1.5B tokens) and of the learning-rate decay (2.1B); dashed black line: target 3.0082. Right: the last 0.5B tokens.}
+  \label{fig:curves}
+\end{figure*}
+
+\begin{table*}[t]
+  \caption{All runs. $\Delta$CE is relative to the control with the same seed. Target: first scheduled evaluation (every 250 updates) at or below 3.0082440. Benchmarks: zero-shot accuracy (\%); acc\_norm for HellaSwag and ARC-Challenge. $^*$Instructor's run and GPU. $^\dagger$Includes the interruption and repeated updates.}
+  \label{tab:results}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4.5pt}
+  \begin{tabular}{@{}lcrrcrrrrrr@{}}
+    \toprule
+    Run & Seed & Final CE & $\Delta$CE & Target at update & GPU-h & Peak GiB & HellaSwag & PIQA & ARC-E & ARC-C \\
+    \midrule
+    Control (supplied) & 1337 & 3.00824 & -- & 18,310 (defines it) & 10.58$^*$ & 19.25 & 32.60 & 64.85 & 54.63 & 26.37 \\
+    Control & 1338 & 3.00761 & -- & 18,250 & 10.65 & 19.25 & 33.06 & 64.69 & 53.32 & 25.60 \\
+    Candidate, PLE 80 & 1337 & 3.00313 & $-$0.00511 & 18,000 & 10.72 & 19.48 & 33.06 & 64.91 & 52.44 & 26.02 \\
+    Candidate, PLE 80 & 1338 & 3.00777 & +0.00017 & 18,250 & 10.68 & 19.48 & 33.29 & 64.74 & 52.86 & 26.19 \\
+    Ablation, FFN 3,504 & 1337 & 2.99725 & $-$0.01099 & 17,750 & 11.89$^\dagger$ & 20.61 & 33.08 & 64.80 & 53.75 & 26.19 \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\paragraph{Arms.}
+The control has 146,496,016 parameters, 108,748,432 of them used per token.
+The candidate widens the PLE from 64 to 80 (156,486,448 parameters): 9,437,184 of its 9,990,432 extra parameters are new table entries, so per-token parameters grow by only 553,536, to 109,301,968.
+The ablation widens the FFN from 3,072 to 3,504 (156,449,296 parameters), and all 9,953,280 extra parameters are used on every token (118,701,712 per token).
+All counts match the trainer's logs.
+If the ablation improves more than the candidate, the gain is not specific to the PLE.
+
+\paragraph{Fixed recipe.}
+All arms share the supplied recipe~\cite{miniple}: 18,310 updates of 163,840 tokens; web data (L2) only for the first 1.5B tokens, then a mixture with synthetic L3 data; a warmup--stable--decay schedule (62 warm-up updates, constant learning rate~\cite[Ch.~7]{deisenroth2020mml}, \cite[Ch.~6]{prince2023udl} up to update 12,817, linear decay to zero over the last 5,493); Muon for hidden matrices (peak LR $8\cdot10^{-4}$, weight decay 0.1) and AdamW for embeddings, PLE table and norms (peak LR $6\cdot10^{-4}$, no decay); BF16; and a sampled softmax that switches to the full vocabulary for the decay.
+The new PLE rows are thus trained by AdamW and the new FFN weights by Muon, a second difference between the arms.
+
+\paragraph{Implementation and checks.}
+Two new training options, \texttt{--ple-dim} and \texttt{--d-ff}, default to the control (22 lines changed); unit tests check parameter counts, defaults and a checkpoint round-trip (35/35 repository tests pass, and deliberately broken copies fail).
+All six SHA-256 hashes of our rebuilt data match the canonical list, so the supplied seed-1337 run is a valid control, and on our GPU its checkpoint reproduces the instructor's CE and benchmark scores to every digit.
+
+\paragraph{What worked and what did not.}
+Pilots of 1,000 updates confirmed counts and memory: the candidate ran 1.9\% slower than the control (81,674 vs.\ 83,243 tokens/s, 19.42\,GiB), the ablation 6.8\% slower (77,595 tokens/s, 20.53\,GiB), as expected from memory versus compute.
+Two mistakes cost GPU time: a pilot ran to update 3,120, and an accidental Ctrl+C stopped the ablation near update 7,970; it resumed from the update-7,000 checkpoint (weights, optimizer state and data position), repeating at least 158.9M tokens of compute.
+Since the seed-1337 candidate passed our margin by only 0.0001, we added a matched seed-1338 pair (control and candidate, both trained by us); the seed changes only the initial weights.
+The rule for the ablation (candidate minus ablation above +0.005 means the FFN helped more) was written before the ablation finished; the replicate and the averaging of seeds were decided after the first result.

@@ -1,0 +1,11 @@
+\section{Introduction}
+\label{sec:intro}
+
+The MiniPLE Challenge~\cite{miniple} provides a decoder-only language model~\cite{he2026seq}, \cite[Ch.~12]{prince2023udl} (18 layers, width 640, 32,768-token vocabulary, 146,496,016 parameters), a fixed training recipe on Ultra-FineWeb, a frozen validation set of $128\times2{,}048$ tokens and a trained baseline.
+We chose Track~A: every model starts from random weights, reads exactly 2,999,910,400 tokens, stays within $\pm$10\% of the baseline size (131.8--161.1M parameters), and is compared on its final full-vocabulary validation CE~\cite[\S4.3.4]{bishop2006prml}, \cite[\S5.5]{goodfellow2016deep} with the supplied assignment run (3.0082440).
+We preferred it to the tracks that reach the target with fewer tokens or less time (B, C) and to the data, fine-tuning and Italian tracks (D--F) because it isolates one architectural change with one objective metric, and because the supplied control can be reused once the rebuilt data match its hashes, which saved a 10.6-hour run from our 20\,\$ GPU budget.
+
+Our question is whether extra parameters are better spent on cheap per-token memory or on compute.
+MiniPLE's PLE, modelled on the per-layer embeddings of Gemma~3n and Gemma~4~\cite{gemma3n,gemma4}, is a table of $32{,}768\times18\times d_{\mathrm{PLE}}$ values: each token has one vector per layer, which is gated by the hidden state and added to the residual stream.
+The table is large, but only one row is read per token.
+We therefore also count \emph{per-token parameters}: all parameters, minus the PLE table, plus the one row that is read.

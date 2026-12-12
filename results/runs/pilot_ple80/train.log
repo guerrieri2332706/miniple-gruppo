@@ -1,0 +1,814 @@
+device: cuda; autocast dtype: torch.bfloat16
+trainable parameters: 156,486,448 (156.486M)
+position encoding: local=RoPE; global=NoPE
+attention layout: GGLLLGLLLGLLLGLLLG
+attention windows: local=256; global/context=2048
+learned attention sinks: 144 (one logit per head)
+optimizer muon: 88,289,280 parameters; peak_lr=0.0008; decay=0.1
+optimizer adamw: 68,197,168 parameters; peak_lr=0.0006; decay=0.0
+effective tokens/update: 163,840
+stable LR: 12,817 steps (2,099,937,280 predicted tokens; requested 2,100,000,000)
+data mix starts: step 9,155 after 1,499,955,200 tokens
+decay:   5,493 steps (899,973,120 predicted tokens; requested 900,000,000)
+total:   18,310 steps (2,999,910,400 predicted tokens)
+warmup:  62 steps (10,158,080 predicted tokens; requested 10,000,000) -> peak LR 6.00e-04
+uniform-prediction NLL baseline: log(V)=10.3972
+sampled softmax (PR #360 schedule): step 0: P=10,240, step 10,437: P=14,336, step 12,817: full
+validation loss remains full-vocabulary cross entropy
+compiling model with torch.compile(mode='max-autotune-no-cudagraphs') ...
+E1201 13:57:48.327000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:57:48.327000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:57:48.327000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+E1201 13:57:48.467000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:57:48.467000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 147456 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:57:48.467000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+E1201 13:57:48.698000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:57:48.698000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:57:48.698000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+AUTOTUNE mm(40960x640, 640x3072)
+strides: [640, 1], [1, 640]
+dtypes: torch.bfloat16, torch.bfloat16
+  triton_mm_70 2.1432 ms 100.0% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_73 2.1668 ms 98.9% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_62 2.2262 ms 96.3% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4
+  triton_mm_66 2.2538 ms 95.1% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_68 2.3183 ms 92.4% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_71 2.3419 ms 91.5% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_67 2.3726 ms 90.3% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_74 2.3931 ms 89.6% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_64 2.4156 ms 88.7% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=8
+  triton_mm_63 2.4218 ms 88.5% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4
+SingleProcess AUTOTUNE benchmarking takes 1.0652 seconds and 0.0005 seconds precompiling for 20 choices
+E1201 13:57:50.207000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:57:50.207000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:57:50.207000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+E1201 13:57:50.345000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:57:50.345000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 147456 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:57:50.345000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+E1201 13:57:50.570000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:57:50.570000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:57:50.570000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+AUTOTUNE mm(40960x3072, 3072x640)
+strides: [3072, 1], [1, 3072]
+dtypes: torch.bfloat16, torch.bfloat16
+  mm 2.0838 ms 100.0% 
+  triton_mm_92 2.2221 ms 93.8% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_89 2.2323 ms 93.3% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_85 2.2600 ms 92.2% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_93 2.2641 ms 92.0% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_86 2.3245 ms 89.6% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_87 2.3409 ms 89.0% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_90 2.3460 ms 88.8% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_81 2.3747 ms 87.8% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4
+  triton_mm_82 2.4064 ms 86.6% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4
+SingleProcess AUTOTUNE benchmarking takes 0.8081 seconds and 0.0003 seconds precompiling for 20 choices
+E1201 13:57:51.877000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:57:51.877000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:57:51.877000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+E1201 13:57:51.938000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:57:51.938000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 147456 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:57:51.938000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+E1201 13:57:52.039000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:57:52.039000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:57:52.039000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+AUTOTUNE mm(40960x640, 640x80)
+strides: [640, 1], [1, 640]
+dtypes: torch.bfloat16, torch.bfloat16
+  triton_mm_109 0.0983 ms 100.0% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_105 0.1004 ms 98.0% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_111 0.1014 ms 97.0% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_98 0.1024 ms 96.0% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=8
+  triton_mm_104 0.1024 ms 96.0% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  mm 0.1035 ms 95.0% 
+  triton_mm_106 0.1055 ms 93.2% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_102 0.1085 ms 90.6% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=8
+  triton_mm_108 0.1085 ms 90.6% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_101 0.1106 ms 88.9% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4
+SingleProcess AUTOTUNE benchmarking takes 0.3639 seconds and 0.0003 seconds precompiling for 20 choices
+E1201 13:57:55.458000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:57:55.458000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:57:55.458000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+E1201 13:57:55.575000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:57:55.575000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 147456 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:57:55.575000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+E1201 13:57:55.772000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:57:55.772000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:57:55.772000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+AUTOTUNE mm(40960x640, 640x1440)
+strides: [640, 1], [1, 640]
+dtypes: torch.bfloat16, torch.bfloat16
+  triton_mm_13 1.0383 ms 100.0% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_5 1.0701 ms 97.0% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4
+  triton_mm_14 1.0865 ms 95.6% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_16 1.0895 ms 95.3% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_9 1.1224 ms 92.5% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_7 1.1479 ms 90.5% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=8
+  triton_mm_10 1.1479 ms 90.5% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_11 1.1510 ms 90.2% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_6 1.2012 ms 86.4% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4
+  triton_mm_17 1.2431 ms 83.5% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+SingleProcess AUTOTUNE benchmarking takes 0.6788 seconds and 0.0010 seconds precompiling for 20 choices
+E1201 13:57:56.100000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:57:56.100000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:57:56.100000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+E1201 13:57:56.209000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:57:56.209000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 147456 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:57:56.209000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+E1201 13:57:56.387000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:57:56.387000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:57:56.387000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+AUTOTUNE mm(40960x640, 640x768)
+strides: [640, 1], [1, 640]
+dtypes: torch.bfloat16, torch.bfloat16
+  triton_mm_32 0.5448 ms 100.0% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_35 0.5540 ms 98.3% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_28 0.5622 ms 96.9% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_24 0.5632 ms 96.7% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4
+  triton_mm_30 0.5683 ms 95.9% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  mm 0.5693 ms 95.7% 
+  triton_mm_25 0.5775 ms 94.3% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4
+  triton_mm_33 0.5775 ms 94.3% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_26 0.5949 ms 91.6% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=8
+  triton_mm_29 0.5949 ms 91.6% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 0.6144 seconds and 0.0010 seconds precompiling for 20 choices
+E1201 13:57:56.708000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:57:56.708000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:57:56.708000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+E1201 13:57:56.813000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:57:56.813000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 147456 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:57:56.813000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+E1201 13:57:56.990000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:57:56.990000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:57:56.990000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+AUTOTUNE mm(40960x512, 512x640)
+strides: [512, 1], [1, 512]
+dtypes: torch.bfloat16, torch.bfloat16
+  mm 0.3666 ms 100.0% 
+  triton_mm_54 0.3676 ms 99.7% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_44 0.3707 ms 98.9% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4
+  triton_mm_43 0.3738 ms 98.1% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4
+  triton_mm_51 0.3748 ms 97.8% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_52 0.3809 ms 96.2% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_47 0.3820 ms 96.0% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_49 0.3891 ms 94.2% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_48 0.3983 ms 92.0% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_55 0.4045 ms 90.6% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+SingleProcess AUTOTUNE benchmarking takes 0.6007 seconds and 0.0010 seconds precompiling for 20 choices
+E1201 13:57:57.378000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:57:57.378000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:57:57.378000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+AUTOTUNE mm(40960x80, 80x640)
+strides: [80, 1], [1, 80]
+dtypes: torch.bfloat16, torch.bfloat16
+  triton_mm_127 0.0788 ms 100.0% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=False, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_123 0.0799 ms 98.7% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=False, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_119 0.0829 ms 95.1% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4
+  triton_mm_120 0.0850 ms 92.8% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, EVEN_K=False, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4
+  triton_mm_130 0.0860 ms 91.7% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=False, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_128 0.0901 ms 87.5% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=False, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  mm 0.0922 ms 85.6% 
+  triton_mm_124 0.0942 ms 83.7% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=False, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_129 0.0942 ms 83.7% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=False, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=8
+  triton_mm_114 0.1085 ms 72.6% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=32, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=1, num_warps=2
+SingleProcess AUTOTUNE benchmarking takes 0.3867 seconds and 0.0010 seconds precompiling for 20 choices
+E1201 13:58:54.872000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:58:54.872000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:58:54.872000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+E1201 13:58:55.005000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:58:55.005000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 147456 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:58:55.005000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+E1201 13:58:55.227000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:58:55.227000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:58:55.227000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+AUTOTUNE mm(40960x640, 640x3072)
+strides: [640, 1], [3072, 1]
+dtypes: torch.bfloat16, torch.bfloat16
+  triton_mm_2179 2.1637 ms 100.0% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2180 2.2374 ms 96.7% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_2175 2.2395 ms 96.6% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2182 2.2436 ms 96.4% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2171 2.2446 ms 96.4% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4
+  triton_mm_2172 2.2712 ms 95.3% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4
+  triton_mm_2177 2.2948 ms 94.3% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2181 2.3450 ms 92.3% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=8
+  triton_mm_2176 2.3675 ms 91.4% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_2183 2.4300 ms 89.0% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+SingleProcess AUTOTUNE benchmarking takes 0.8458 seconds and 0.0004 seconds precompiling for 20 choices
+E1201 13:58:56.786000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:58:56.786000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:58:56.786000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+AUTOTUNE mm(40960x80, 80x640)
+strides: [80, 1], [640, 1]
+dtypes: torch.bfloat16, torch.bfloat16
+  triton_mm_2141 0.0778 ms 100.0% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=False, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2137 0.0809 ms 96.2% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=False, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2133 0.0829 ms 93.8% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4
+  triton_mm_2134 0.0850 ms 91.6% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, EVEN_K=False, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4
+  triton_mm_2144 0.0860 ms 90.5% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=False, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  mm 0.0870 ms 89.4% 
+  triton_mm_2138 0.0922 ms 84.4% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=False, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_2142 0.0932 ms 83.5% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=False, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_2143 0.0932 ms 83.5% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=False, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=8
+  triton_mm_2136 0.1065 ms 73.1% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=128, BLOCK_M=64, BLOCK_N=64, EVEN_K=False, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=4
+SingleProcess AUTOTUNE benchmarking takes 0.3530 seconds and 0.0002 seconds precompiling for 20 choices
+E1201 13:58:57.628000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:58:57.628000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:58:57.628000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+E1201 13:58:57.766000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:58:57.766000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 147456 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:58:57.766000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+E1201 13:58:58.002000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:58:58.002000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:58:58.002000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+AUTOTUNE mm(640x40960, 40960x3072)
+strides: [1, 640], [3072, 1]
+dtypes: torch.bfloat16, torch.bfloat16
+  mm 2.1156 ms 100.0% 
+  triton_mm_2160 2.2241 ms 95.1% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2158 2.3480 ms 90.1% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2157 2.3726 ms 89.2% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_2161 2.3828 ms 88.8% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_2156 2.4146 ms 87.6% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2154 2.5119 ms 84.2% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=8
+  triton_mm_2153 2.6122 ms 81.0% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4
+  triton_mm_2152 2.8180 ms 75.1% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4
+  triton_mm_2163 2.8713 ms 73.7% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+SingleProcess AUTOTUNE benchmarking takes 0.8447 seconds and 0.0002 seconds precompiling for 20 choices
+E1201 13:58:59.336000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:58:59.336000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:58:59.336000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+E1201 13:58:59.468000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:58:59.468000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 147456 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:58:59.468000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+E1201 13:58:59.700000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:58:59.700000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:58:59.700000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+AUTOTUNE mm(3072x40960, 40960x640)
+strides: [1, 3072], [640, 1]
+dtypes: torch.bfloat16, torch.bfloat16
+  triton_mm_2198 2.2241 ms 100.0% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  mm 2.2825 ms 97.4% 
+  triton_mm_2196 2.3276 ms 95.6% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2195 2.3501 ms 94.6% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_2194 2.3521 ms 94.6% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2192 2.5098 ms 88.6% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=8
+  triton_mm_2199 2.5108 ms 88.6% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_2191 2.5866 ms 86.0% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4
+  triton_mm_2190 2.7802 ms 80.0% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4
+  triton_mm_2201 2.8314 ms 78.6% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+SingleProcess AUTOTUNE benchmarking takes 0.8516 seconds and 0.0002 seconds precompiling for 20 choices
+E1201 13:59:00.625000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:59:00.625000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:59:00.625000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+E1201 13:59:00.745000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:59:00.745000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 147456 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:59:00.745000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+E1201 13:59:00.942000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:59:00.942000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:59:00.942000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+AUTOTUNE mm(1440x40960, 40960x640)
+strides: [1, 1472], [640, 1]
+dtypes: torch.bfloat16, torch.bfloat16
+  mm 1.2001 ms 100.0% 
+  triton_mm_6182 1.2083 ms 99.3% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=8
+  triton_mm_6175 1.3107 ms 91.6% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=32, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=1, num_warps=2
+  triton_mm_6181 1.3476 ms 89.1% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4
+  triton_mm_6188 1.4367 ms 83.5% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_6180 1.4449 ms 83.1% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4
+  triton_mm_6186 1.4674 ms 81.8% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_6191 1.4766 ms 81.3% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_6192 1.4868 ms 80.7% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_6189 1.5094 ms 79.5% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 0.6805 seconds and 0.0002 seconds precompiling for 20 choices
+E1201 13:59:02.045000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:59:02.045000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:59:02.045000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+E1201 13:59:02.152000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:59:02.152000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 147456 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:59:02.152000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+E1201 13:59:02.340000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:59:02.340000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:59:02.340000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+AUTOTUNE mm(768x40960, 40960x640)
+strides: [1, 768], [640, 1]
+dtypes: torch.bfloat16, torch.bfloat16
+  decompose_k_mm_5_split_15 0.5663 ms 100.0% 
+  decompose_k_mm_20_split_17 0.6564 ms 86.3% 
+  decompose_k_mm_10_split_16 0.6881 ms 82.3% 
+  mm 0.6932 ms 81.7% 
+  decompose_k_mm_40_split_18 0.7188 ms 78.8% 
+  triton_mm_2274 0.7619 ms 74.3% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2268 0.7864 ms 72.0% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=8
+  triton_mm_2275 0.7895 ms 71.7% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  decompose_k_mm_2_split_19 0.7896 ms 71.7% 
+  triton_mm_2263 0.7946 ms 71.3% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=32, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 9.7838 seconds and 0.0002 seconds precompiling for 25 choices
+E1201 13:59:12.618000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:59:12.618000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:59:12.618000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+E1201 13:59:12.725000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:59:12.725000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 147456 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:59:12.725000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+E1201 13:59:12.914000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:59:12.914000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:59:12.914000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+AUTOTUNE mm(640x40960, 40960x512)
+strides: [1, 640], [512, 1]
+dtypes: torch.bfloat16, torch.bfloat16
+  triton_mm_2230 0.4362 ms 100.0% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=8
+  decompose_k_mm_10_split_11 0.4372 ms 99.8% 
+  decompose_k_mm_20_split_12 0.4444 ms 98.2% 
+  mm 0.4608 ms 94.7% 
+  decompose_k_mm_40_split_13 0.4854 ms 89.9% 
+  decompose_k_mm_5_split_10 0.5581 ms 78.2% 
+  triton_mm_2226 0.5591 ms 78.0% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=8
+  triton_mm_2225 0.5632 ms 77.5% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=32, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=8
+  triton_mm_2227 0.6011 ms 72.6% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=128, BLOCK_M=64, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=4
+  triton_mm_2224 0.7158 ms 60.9% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=128, BLOCK_M=32, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4
+SingleProcess AUTOTUNE benchmarking takes 7.2199 seconds and 0.0002 seconds precompiling for 25 choices
+E1201 13:59:20.686000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:59:20.686000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:59:20.686000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+E1201 13:59:20.793000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:59:20.793000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 147456 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:59:20.793000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+E1201 13:59:20.981000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:59:20.981000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:59:20.981000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+AUTOTUNE mm(640x40960, 40960x80)
+strides: [1, 640], [80, 1]
+dtypes: torch.bfloat16, torch.bfloat16
+  mm 0.1249 ms 100.0% 
+  decompose_k_mm_40_split_3 0.1403 ms 89.1% 
+  decompose_k_mm_5_split_0 0.1444 ms 86.5% 
+  decompose_k_mm_10_split_1 0.1720 ms 72.6% 
+  decompose_k_mm_20_split_2 0.1741 ms 71.8% 
+  decompose_k_mm_2_split_4 0.2079 ms 60.1% 
+  triton_mm_2075 0.2796 ms 44.7% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=128, BLOCK_M=64, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=4
+  triton_mm_2072 0.3174 ms 39.4% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=128, BLOCK_M=32, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4
+  triton_mm_2074 0.3205 ms 39.0% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=8
+  triton_mm_2073 0.3308 ms 37.8% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=32, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 6.4736 seconds and 0.0002 seconds precompiling for 25 choices
+E1201 13:59:27.720000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:59:27.720000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:59:27.720000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+E1201 13:59:27.828000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:59:27.828000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 147456 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:59:27.828000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+E1201 13:59:28.018000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:59:28.018000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:59:28.018000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+AUTOTUNE mm(80x40960, 40960x640)
+strides: [1, 80], [640, 1]
+dtypes: torch.bfloat16, torch.bfloat16
+  mm 0.1249 ms 100.0% 
+  decompose_k_mm_20_split_7 0.1485 ms 84.1% 
+  decompose_k_mm_5_split_5 0.1495 ms 83.6% 
+  decompose_k_mm_10_split_6 0.1505 ms 83.0% 
+  decompose_k_mm_40_split_8 0.1905 ms 65.6% 
+  decompose_k_mm_2_split_9 0.2068 ms 60.4% 
+  triton_mm_2113 0.2898 ms 43.1% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=128, BLOCK_M=64, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=4
+  triton_mm_2112 0.3011 ms 41.5% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=8
+  triton_mm_2110 0.3174 ms 39.4% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=128, BLOCK_M=32, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4
+  triton_mm_2111 0.3297 ms 37.9% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=32, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 3.0711 seconds and 0.0002 seconds precompiling for 25 choices
+E1201 13:59:32.197000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:59:32.197000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:59:32.197000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+E1201 13:59:32.254000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:59:32.254000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 147456 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:59:32.254000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+E1201 13:59:32.346000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:59:32.346000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:59:32.346000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+AUTOTUNE mm(40960x640, 640x80)
+strides: [640, 1], [80, 1]
+dtypes: torch.bfloat16, torch.bfloat16
+  triton_mm_2103 0.0993 ms 100.0% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2100 0.1034 ms 96.0% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_2104 0.1044 ms 95.1% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_2097 0.1065 ms 93.3% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=8
+  triton_mm_2099 0.1065 ms 93.3% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2101 0.1075 ms 92.4% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2106 0.1085 ms 91.5% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2107 0.1106 ms 89.8% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  mm 0.1126 ms 88.2% 
+  triton_mm_2093 0.1126 ms 88.2% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 0.3458 seconds and 0.0002 seconds precompiling for 20 choices
+E1201 13:59:32.777000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:59:32.777000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:59:32.777000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+E1201 13:59:32.908000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:59:32.908000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 147456 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:59:32.908000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+E1201 13:59:33.132000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:59:33.132000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:59:33.132000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+AUTOTUNE mm(40960x3072, 3072x640)
+strides: [3072, 1], [640, 1]
+dtypes: torch.bfloat16, torch.bfloat16
+  mm 2.1402 ms 100.0% 
+  triton_mm_2217 2.2098 ms 96.8% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2220 2.2497 ms 95.1% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2215 2.2682 ms 94.4% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2219 2.3255 ms 92.0% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=8
+  triton_mm_2213 2.3306 ms 91.8% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2209 2.3552 ms 90.9% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4
+  triton_mm_2214 2.3593 ms 90.7% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_2210 2.3849 ms 89.7% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4
+  triton_mm_2211 2.3931 ms 89.4% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 0.7843 seconds and 0.0002 seconds precompiling for 20 choices
+E1201 13:59:33.440000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:59:33.440000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:59:33.440000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+E1201 13:59:33.542000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:59:33.542000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 147456 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:59:33.542000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+E1201 13:59:33.710000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:59:33.710000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:59:33.710000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+AUTOTUNE mm(40960x640, 640x512)
+strides: [640, 1], [512, 1]
+dtypes: torch.bfloat16, torch.bfloat16
+  mm 0.3645 ms 100.0% 
+  triton_mm_2255 0.3708 ms 98.3% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2247 0.3809 ms 95.7% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4
+  triton_mm_2251 0.3830 ms 95.2% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2256 0.3830 ms 95.2% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_2258 0.3850 ms 94.7% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2253 0.3912 ms 93.2% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2248 0.3942 ms 92.5% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4
+  triton_mm_2252 0.3952 ms 92.2% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_2259 0.4065 ms 89.7% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+SingleProcess AUTOTUNE benchmarking takes 0.5757 seconds and 0.0003 seconds precompiling for 20 choices
+E1201 13:59:34.033000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:59:34.033000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:59:34.033000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+E1201 13:59:34.138000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:59:34.138000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 147456 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:59:34.138000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+E1201 13:59:34.309000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:59:34.309000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:59:34.309000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+AUTOTUNE mm(40960x768, 768x640)
+strides: [768, 1], [640, 1]
+dtypes: torch.bfloat16, torch.bfloat16
+  triton_mm_2293 0.5509 ms 100.0% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2285 0.5652 ms 97.5% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4
+  triton_mm_2291 0.5704 ms 96.6% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2296 0.5704 ms 96.6% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2289 0.5734 ms 96.1% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_2294 0.5796 ms 95.0% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_2286 0.5878 ms 93.7% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4
+  triton_mm_2295 0.5908 ms 93.2% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=8
+  mm 0.5919 ms 93.1% 
+  triton_mm_2290 0.5929 ms 92.9% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 0.5921 seconds and 0.0002 seconds precompiling for 20 choices
+E1201 13:59:34.831000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:59:34.831000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:59:34.831000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+E1201 13:59:34.944000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:59:34.944000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 147456 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:59:34.944000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+E1201 13:59:35.129000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Runtime error during autotuning: 
+E1201 13:59:35.129000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1201 13:59:35.129000 15523 .venv/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:2691] [0/0_1] Ignoring this choice.
+AUTOTUNE mm(40960x1440, 1440x640)
+strides: [1472, 1], [640, 1]
+dtypes: torch.bfloat16, torch.bfloat16
+  mm 1.0189 ms 100.0% 
+  triton_mm_6207 1.0445 ms 97.5% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_6210 1.0486 ms 97.2% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_6203 1.0628 ms 95.9% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_6208 1.0772 ms 94.6% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_6199 1.0803 ms 94.3% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4
+  triton_mm_6209 1.0803 ms 94.3% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=8
+  triton_mm_6204 1.0926 ms 93.3% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_6205 1.1049 ms 92.2% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=False, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_6200 1.1090 ms 91.9% ACC_TYPE='tl.float32', ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4
+SingleProcess AUTOTUNE benchmarking takes 0.6479 seconds and 0.0002 seconds precompiling for 20 choices
+step      1/18310 | stable-L2          | tokens     0.2M | loss 9.3640 | lr 9.68e-06 | grad 1.42 | softmax P=10,240 | 677 tok/s | peak 18.78 GiB
+step     10/18310 | stable-L2          | tokens     1.6M | loss 9.2948 | lr 9.68e-05 | grad 1.07 | softmax P=10,240 | 82,597 tok/s | peak 19.42 GiB
+step     20/18310 | stable-L2          | tokens     3.3M | loss 8.9886 | lr 1.94e-04 | grad 0.90 | softmax P=10,240 | 81,969 tok/s | peak 19.42 GiB
+step     30/18310 | stable-L2          | tokens     4.9M | loss 8.5338 | lr 2.90e-04 | grad 0.79 | softmax P=10,240 | 81,716 tok/s | peak 19.42 GiB
+step     40/18310 | stable-L2          | tokens     6.6M | loss 7.9240 | lr 3.87e-04 | grad 0.95 | softmax P=10,240 | 81,435 tok/s | peak 19.42 GiB
+step     50/18310 | stable-L2          | tokens     8.2M | loss 7.1457 | lr 4.84e-04 | grad 0.57 | softmax P=10,240 | 81,392 tok/s | peak 19.42 GiB
+step     60/18310 | stable-L2          | tokens     9.8M | loss 6.6129 | lr 5.81e-04 | grad 0.47 | softmax P=10,240 | 78,209 tok/s | peak 19.42 GiB
+step     70/18310 | stable-L2          | tokens    11.5M | loss 6.4181 | lr 6.00e-04 | grad 0.30 | softmax P=10,240 | 81,349 tok/s | peak 19.42 GiB
+step     80/18310 | stable-L2          | tokens    13.1M | loss 6.2919 | lr 6.00e-04 | grad 0.32 | softmax P=10,240 | 81,317 tok/s | peak 19.42 GiB
+step     90/18310 | stable-L2          | tokens    14.7M | loss 6.1768 | lr 6.00e-04 | grad 0.26 | softmax P=10,240 | 81,319 tok/s | peak 19.42 GiB
+step    100/18310 | stable-L2          | tokens    16.4M | loss 6.1005 | lr 6.00e-04 | grad 0.29 | softmax P=10,240 | 81,300 tok/s | peak 19.42 GiB
+step    110/18310 | stable-L2          | tokens    18.0M | loss 6.0070 | lr 6.00e-04 | grad 0.29 | softmax P=10,240 | 81,357 tok/s | peak 19.42 GiB
+step    120/18310 | stable-L2          | tokens    19.7M | loss 5.9171 | lr 6.00e-04 | grad 0.26 | softmax P=10,240 | 81,390 tok/s | peak 19.42 GiB
+step    130/18310 | stable-L2          | tokens    21.3M | loss 5.8734 | lr 6.00e-04 | grad 0.28 | softmax P=10,240 | 81,403 tok/s | peak 19.42 GiB
+step    140/18310 | stable-L2          | tokens    22.9M | loss 5.8097 | lr 6.00e-04 | grad 0.24 | softmax P=10,240 | 81,407 tok/s | peak 19.42 GiB
+step    150/18310 | stable-L2          | tokens    24.6M | loss 5.7546 | lr 6.00e-04 | grad 0.37 | softmax P=10,240 | 81,408 tok/s | peak 19.42 GiB
+step    160/18310 | stable-L2          | tokens    26.2M | loss 5.7084 | lr 6.00e-04 | grad 0.28 | softmax P=10,240 | 81,421 tok/s | peak 19.42 GiB
+step    170/18310 | stable-L2          | tokens    27.9M | loss 5.6110 | lr 6.00e-04 | grad 0.32 | softmax P=10,240 | 81,412 tok/s | peak 19.42 GiB
+step    180/18310 | stable-L2          | tokens    29.5M | loss 5.5629 | lr 6.00e-04 | grad 0.33 | softmax P=10,240 | 81,278 tok/s | peak 19.42 GiB
+step    190/18310 | stable-L2          | tokens    31.1M | loss 5.5021 | lr 6.00e-04 | grad 0.31 | softmax P=10,240 | 81,383 tok/s | peak 19.42 GiB
+step    200/18310 | stable-L2          | tokens    32.8M | loss 5.5216 | lr 6.00e-04 | grad 0.29 | softmax P=10,240 | 81,467 tok/s | peak 19.42 GiB
+step    210/18310 | stable-L2          | tokens    34.4M | loss 5.3637 | lr 6.00e-04 | grad 0.39 | softmax P=10,240 | 81,473 tok/s | peak 19.42 GiB
+step    220/18310 | stable-L2          | tokens    36.0M | loss 5.3346 | lr 6.00e-04 | grad 0.39 | softmax P=10,240 | 81,436 tok/s | peak 19.42 GiB
+step    230/18310 | stable-L2          | tokens    37.7M | loss 5.2341 | lr 6.00e-04 | grad 0.39 | softmax P=10,240 | 81,455 tok/s | peak 19.42 GiB
+step    240/18310 | stable-L2          | tokens    39.3M | loss 5.1841 | lr 6.00e-04 | grad 0.49 | softmax P=10,240 | 81,425 tok/s | peak 19.42 GiB
+step    250/18310 | stable-L2          | tokens    41.0M | loss 5.1127 | lr 6.00e-04 | grad 0.36 | softmax P=10,240 | 81,372 tok/s | peak 19.42 GiB
+  validation L2 loss: 5.4252 | ppl 227.06
+step    260/18310 | stable-L2          | tokens    42.6M | loss 5.0665 | lr 6.00e-04 | grad 0.38 | softmax P=10,240 | 72,411 tok/s | peak 19.42 GiB
+step    270/18310 | stable-L2          | tokens    44.2M | loss 5.0113 | lr 6.00e-04 | grad 0.34 | softmax P=10,240 | 81,470 tok/s | peak 19.42 GiB
+step    280/18310 | stable-L2          | tokens    45.9M | loss 4.9699 | lr 6.00e-04 | grad 0.35 | softmax P=10,240 | 81,254 tok/s | peak 19.42 GiB
+step    290/18310 | stable-L2          | tokens    47.5M | loss 4.9386 | lr 6.00e-04 | grad 0.38 | softmax P=10,240 | 81,488 tok/s | peak 19.42 GiB
+step    300/18310 | stable-L2          | tokens    49.2M | loss 4.8715 | lr 6.00e-04 | grad 0.39 | softmax P=10,240 | 81,486 tok/s | peak 19.42 GiB
+step    310/18310 | stable-L2          | tokens    50.8M | loss 4.8201 | lr 6.00e-04 | grad 0.37 | softmax P=10,240 | 81,412 tok/s | peak 19.42 GiB
+step    320/18310 | stable-L2          | tokens    52.4M | loss 4.7780 | lr 6.00e-04 | grad 0.41 | softmax P=10,240 | 81,499 tok/s | peak 19.42 GiB
+step    330/18310 | stable-L2          | tokens    54.1M | loss 4.7281 | lr 6.00e-04 | grad 0.36 | softmax P=10,240 | 81,290 tok/s | peak 19.42 GiB
+step    340/18310 | stable-L2          | tokens    55.7M | loss 4.7152 | lr 6.00e-04 | grad 0.31 | softmax P=10,240 | 81,496 tok/s | peak 19.42 GiB
+step    350/18310 | stable-L2          | tokens    57.3M | loss 4.6448 | lr 6.00e-04 | grad 0.38 | softmax P=10,240 | 81,431 tok/s | peak 19.42 GiB
+step    360/18310 | stable-L2          | tokens    59.0M | loss 4.6305 | lr 6.00e-04 | grad 0.32 | softmax P=10,240 | 81,434 tok/s | peak 19.42 GiB
+step    370/18310 | stable-L2          | tokens    60.6M | loss 4.5911 | lr 6.00e-04 | grad 0.35 | softmax P=10,240 | 81,524 tok/s | peak 19.42 GiB
+step    380/18310 | stable-L2          | tokens    62.3M | loss 4.5533 | lr 6.00e-04 | grad 0.34 | softmax P=10,240 | 81,512 tok/s | peak 19.42 GiB
+step    390/18310 | stable-L2          | tokens    63.9M | loss 4.5284 | lr 6.00e-04 | grad 0.41 | softmax P=10,240 | 81,555 tok/s | peak 19.42 GiB
+step    400/18310 | stable-L2          | tokens    65.5M | loss 4.4715 | lr 6.00e-04 | grad 0.39 | softmax P=10,240 | 81,527 tok/s | peak 19.42 GiB
+step    410/18310 | stable-L2          | tokens    67.2M | loss 4.4393 | lr 6.00e-04 | grad 0.31 | softmax P=10,240 | 81,555 tok/s | peak 19.42 GiB
+step    420/18310 | stable-L2          | tokens    68.8M | loss 4.3942 | lr 6.00e-04 | grad 0.44 | softmax P=10,240 | 81,538 tok/s | peak 19.42 GiB
+step    430/18310 | stable-L2          | tokens    70.5M | loss 4.4028 | lr 6.00e-04 | grad 0.34 | softmax P=10,240 | 81,513 tok/s | peak 19.42 GiB
+step    440/18310 | stable-L2          | tokens    72.1M | loss 4.3052 | lr 6.00e-04 | grad 0.31 | softmax P=10,240 | 81,413 tok/s | peak 19.42 GiB
+step    450/18310 | stable-L2          | tokens    73.7M | loss 4.2824 | lr 6.00e-04 | grad 0.33 | softmax P=10,240 | 81,487 tok/s | peak 19.42 GiB
+step    460/18310 | stable-L2          | tokens    75.4M | loss 4.2193 | lr 6.00e-04 | grad 0.31 | softmax P=10,240 | 81,490 tok/s | peak 19.42 GiB
+step    470/18310 | stable-L2          | tokens    77.0M | loss 4.1857 | lr 6.00e-04 | grad 0.37 | softmax P=10,240 | 81,449 tok/s | peak 19.42 GiB
+step    480/18310 | stable-L2          | tokens    78.6M | loss 4.2237 | lr 6.00e-04 | grad 0.28 | softmax P=10,240 | 81,511 tok/s | peak 19.42 GiB
+step    490/18310 | stable-L2          | tokens    80.3M | loss 4.1948 | lr 6.00e-04 | grad 0.27 | softmax P=10,240 | 81,531 tok/s | peak 19.42 GiB
+step    500/18310 | stable-L2          | tokens    81.9M | loss 4.1327 | lr 6.00e-04 | grad 0.44 | softmax P=10,240 | 81,526 tok/s | peak 19.42 GiB
+  validation L2 loss: 4.4128 | ppl 82.50
+step    510/18310 | stable-L2          | tokens    83.6M | loss 4.0995 | lr 6.00e-04 | grad 0.28 | softmax P=10,240 | 73,153 tok/s | peak 19.42 GiB
+step    520/18310 | stable-L2          | tokens    85.2M | loss 4.0968 | lr 6.00e-04 | grad 0.28 | softmax P=10,240 | 81,429 tok/s | peak 19.42 GiB
+step    530/18310 | stable-L2          | tokens    86.8M | loss 4.0498 | lr 6.00e-04 | grad 0.28 | softmax P=10,240 | 81,387 tok/s | peak 19.42 GiB
+step    540/18310 | stable-L2          | tokens    88.5M | loss 4.0245 | lr 6.00e-04 | grad 0.31 | softmax P=10,240 | 81,371 tok/s | peak 19.42 GiB
+step    550/18310 | stable-L2          | tokens    90.1M | loss 4.0422 | lr 6.00e-04 | grad 0.35 | softmax P=10,240 | 81,453 tok/s | peak 19.42 GiB
+step    560/18310 | stable-L2          | tokens    91.8M | loss 3.9734 | lr 6.00e-04 | grad 0.30 | softmax P=10,240 | 81,474 tok/s | peak 19.42 GiB
+step    570/18310 | stable-L2          | tokens    93.4M | loss 3.9844 | lr 6.00e-04 | grad 0.39 | softmax P=10,240 | 81,468 tok/s | peak 19.42 GiB
+step    580/18310 | stable-L2          | tokens    95.0M | loss 3.9462 | lr 6.00e-04 | grad 0.30 | softmax P=10,240 | 81,546 tok/s | peak 19.42 GiB
+step    590/18310 | stable-L2          | tokens    96.7M | loss 4.0195 | lr 6.00e-04 | grad 0.31 | softmax P=10,240 | 81,569 tok/s | peak 19.42 GiB
+step    600/18310 | stable-L2          | tokens    98.3M | loss 3.9719 | lr 6.00e-04 | grad 0.32 | softmax P=10,240 | 81,605 tok/s | peak 19.42 GiB
+step    610/18310 | stable-L2          | tokens    99.9M | loss 3.8752 | lr 6.00e-04 | grad 0.33 | softmax P=10,240 | 81,487 tok/s | peak 19.42 GiB
+step    620/18310 | stable-L2          | tokens   101.6M | loss 3.9377 | lr 6.00e-04 | grad 0.39 | softmax P=10,240 | 81,549 tok/s | peak 19.42 GiB
+step    630/18310 | stable-L2          | tokens   103.2M | loss 3.8817 | lr 6.00e-04 | grad 0.30 | softmax P=10,240 | 81,577 tok/s | peak 19.42 GiB
+step    640/18310 | stable-L2          | tokens   104.9M | loss 3.8776 | lr 6.00e-04 | grad 0.28 | softmax P=10,240 | 81,552 tok/s | peak 19.42 GiB
+step    650/18310 | stable-L2          | tokens   106.5M | loss 3.8451 | lr 6.00e-04 | grad 0.29 | softmax P=10,240 | 81,584 tok/s | peak 19.42 GiB
+step    660/18310 | stable-L2          | tokens   108.1M | loss 3.8552 | lr 6.00e-04 | grad 0.31 | softmax P=10,240 | 81,525 tok/s | peak 19.42 GiB
+step    670/18310 | stable-L2          | tokens   109.8M | loss 3.8455 | lr 6.00e-04 | grad 0.27 | softmax P=10,240 | 81,551 tok/s | peak 19.42 GiB
+step    680/18310 | stable-L2          | tokens   111.4M | loss 3.8269 | lr 6.00e-04 | grad 0.31 | softmax P=10,240 | 81,584 tok/s | peak 19.42 GiB
+step    690/18310 | stable-L2          | tokens   113.0M | loss 3.8072 | lr 6.00e-04 | grad 0.29 | softmax P=10,240 | 81,540 tok/s | peak 19.42 GiB
+step    700/18310 | stable-L2          | tokens   114.7M | loss 3.7705 | lr 6.00e-04 | grad 0.28 | softmax P=10,240 | 81,503 tok/s | peak 19.42 GiB
+step    710/18310 | stable-L2          | tokens   116.3M | loss 3.8061 | lr 6.00e-04 | grad 0.31 | softmax P=10,240 | 81,540 tok/s | peak 19.42 GiB
+step    720/18310 | stable-L2          | tokens   118.0M | loss 3.7782 | lr 6.00e-04 | grad 0.32 | softmax P=10,240 | 81,542 tok/s | peak 19.42 GiB
+step    730/18310 | stable-L2          | tokens   119.6M | loss 3.7903 | lr 6.00e-04 | grad 0.27 | softmax P=10,240 | 81,465 tok/s | peak 19.42 GiB
+step    740/18310 | stable-L2          | tokens   121.2M | loss 3.7559 | lr 6.00e-04 | grad 0.32 | softmax P=10,240 | 81,446 tok/s | peak 19.42 GiB
+step    750/18310 | stable-L2          | tokens   122.9M | loss 3.7841 | lr 6.00e-04 | grad 0.34 | softmax P=10,240 | 81,468 tok/s | peak 19.42 GiB
+  validation L2 loss: 4.0487 | ppl 57.32
+step    760/18310 | stable-L2          | tokens   124.5M | loss 3.7855 | lr 6.00e-04 | grad 0.27 | softmax P=10,240 | 73,186 tok/s | peak 19.42 GiB
+step    770/18310 | stable-L2          | tokens   126.2M | loss 3.8076 | lr 6.00e-04 | grad 0.35 | softmax P=10,240 | 81,535 tok/s | peak 19.42 GiB
+step    780/18310 | stable-L2          | tokens   127.8M | loss 3.7415 | lr 6.00e-04 | grad 0.30 | softmax P=10,240 | 81,500 tok/s | peak 19.42 GiB
+step    790/18310 | stable-L2          | tokens   129.4M | loss 3.7604 | lr 6.00e-04 | grad 0.29 | softmax P=10,240 | 81,531 tok/s | peak 19.42 GiB
+step    800/18310 | stable-L2          | tokens   131.1M | loss 3.7546 | lr 6.00e-04 | grad 0.29 | softmax P=10,240 | 81,631 tok/s | peak 19.42 GiB
+step    810/18310 | stable-L2          | tokens   132.7M | loss 3.7392 | lr 6.00e-04 | grad 0.29 | softmax P=10,240 | 81,643 tok/s | peak 19.42 GiB
+step    820/18310 | stable-L2          | tokens   134.3M | loss 3.6902 | lr 6.00e-04 | grad 0.28 | softmax P=10,240 | 81,601 tok/s | peak 19.42 GiB
+step    830/18310 | stable-L2          | tokens   136.0M | loss 3.7047 | lr 6.00e-04 | grad 0.29 | softmax P=10,240 | 81,631 tok/s | peak 19.42 GiB
+step    840/18310 | stable-L2          | tokens   137.6M | loss 3.6569 | lr 6.00e-04 | grad 0.30 | softmax P=10,240 | 81,614 tok/s | peak 19.42 GiB
+step    850/18310 | stable-L2          | tokens   139.3M | loss 3.6991 | lr 6.00e-04 | grad 0.38 | softmax P=10,240 | 81,640 tok/s | peak 19.42 GiB
+step    860/18310 | stable-L2          | tokens   140.9M | loss 3.7071 | lr 6.00e-04 | grad 0.28 | softmax P=10,240 | 81,629 tok/s | peak 19.42 GiB
+step    870/18310 | stable-L2          | tokens   142.5M | loss 3.6569 | lr 6.00e-04 | grad 0.31 | softmax P=10,240 | 81,591 tok/s | peak 19.42 GiB
+step    880/18310 | stable-L2          | tokens   144.2M | loss 3.6495 | lr 6.00e-04 | grad 0.27 | softmax P=10,240 | 81,611 tok/s | peak 19.42 GiB
+step    890/18310 | stable-L2          | tokens   145.8M | loss 3.6789 | lr 6.00e-04 | grad 0.35 | softmax P=10,240 | 81,533 tok/s | peak 19.42 GiB
+step    900/18310 | stable-L2          | tokens   147.5M | loss 3.6717 | lr 6.00e-04 | grad 0.36 | softmax P=10,240 | 81,539 tok/s | peak 19.42 GiB
+step    910/18310 | stable-L2          | tokens   149.1M | loss 3.6530 | lr 6.00e-04 | grad 0.28 | softmax P=10,240 | 81,524 tok/s | peak 19.42 GiB
+step    920/18310 | stable-L2          | tokens   150.7M | loss 3.6344 | lr 6.00e-04 | grad 0.28 | softmax P=10,240 | 81,524 tok/s | peak 19.42 GiB
+step    930/18310 | stable-L2          | tokens   152.4M | loss 3.6559 | lr 6.00e-04 | grad 0.36 | softmax P=10,240 | 81,597 tok/s | peak 19.42 GiB
+step    940/18310 | stable-L2          | tokens   154.0M | loss 3.6530 | lr 6.00e-04 | grad 0.29 | softmax P=10,240 | 81,614 tok/s | peak 19.42 GiB
+step    950/18310 | stable-L2          | tokens   155.6M | loss 3.6362 | lr 6.00e-04 | grad 0.29 | softmax P=10,240 | 81,621 tok/s | peak 19.42 GiB
+step    960/18310 | stable-L2          | tokens   157.3M | loss 3.6915 | lr 6.00e-04 | grad 0.26 | softmax P=10,240 | 81,664 tok/s | peak 19.42 GiB
+step    970/18310 | stable-L2          | tokens   158.9M | loss 3.5907 | lr 6.00e-04 | grad 0.29 | softmax P=10,240 | 81,661 tok/s | peak 19.42 GiB
+step    980/18310 | stable-L2          | tokens   160.6M | loss 3.6048 | lr 6.00e-04 | grad 0.26 | softmax P=10,240 | 81,574 tok/s | peak 19.42 GiB
+step    990/18310 | stable-L2          | tokens   162.2M | loss 3.6010 | lr 6.00e-04 | grad 0.29 | softmax P=10,240 | 81,631 tok/s | peak 19.42 GiB
+step   1000/18310 | stable-L2          | tokens   163.8M | loss 3.5988 | lr 6.00e-04 | grad 0.33 | softmax P=10,240 | 81,674 tok/s | peak 19.42 GiB
+  validation L2 loss: 3.8687 | ppl 47.88
+step   1010/18310 | stable-L2          | tokens   165.5M | loss 3.6013 | lr 6.00e-04 | grad 0.41 | softmax P=10,240 | 69,058 tok/s | peak 19.42 GiB
+step   1020/18310 | stable-L2          | tokens   167.1M | loss 3.6043 | lr 6.00e-04 | grad 0.27 | softmax P=10,240 | 81,665 tok/s | peak 19.42 GiB
+step   1030/18310 | stable-L2          | tokens   168.8M | loss 3.5967 | lr 6.00e-04 | grad 0.29 | softmax P=10,240 | 81,658 tok/s | peak 19.42 GiB
+step   1040/18310 | stable-L2          | tokens   170.4M | loss 3.5763 | lr 6.00e-04 | grad 0.25 | softmax P=10,240 | 81,676 tok/s | peak 19.42 GiB
+step   1050/18310 | stable-L2          | tokens   172.0M | loss 3.5794 | lr 6.00e-04 | grad 0.28 | softmax P=10,240 | 81,708 tok/s | peak 19.42 GiB
+step   1060/18310 | stable-L2          | tokens   173.7M | loss 3.5665 | lr 6.00e-04 | grad 0.27 | softmax P=10,240 | 81,666 tok/s | peak 19.42 GiB
+step   1070/18310 | stable-L2          | tokens   175.3M | loss 3.5749 | lr 6.00e-04 | grad 0.28 | softmax P=10,240 | 81,685 tok/s | peak 19.42 GiB
+step   1080/18310 | stable-L2          | tokens   176.9M | loss 3.5427 | lr 6.00e-04 | grad 0.28 | softmax P=10,240 | 81,685 tok/s | peak 19.42 GiB
+step   1090/18310 | stable-L2          | tokens   178.6M | loss 3.5518 | lr 6.00e-04 | grad 0.29 | softmax P=10,240 | 81,708 tok/s | peak 19.42 GiB
+step   1100/18310 | stable-L2          | tokens   180.2M | loss 3.5519 | lr 6.00e-04 | grad 0.29 | softmax P=10,240 | 81,625 tok/s | peak 19.42 GiB
+step   1110/18310 | stable-L2          | tokens   181.9M | loss 3.5735 | lr 6.00e-04 | grad 0.27 | softmax P=10,240 | 81,659 tok/s | peak 19.42 GiB
+step   1120/18310 | stable-L2          | tokens   183.5M | loss 3.5084 | lr 6.00e-04 | grad 0.26 | softmax P=10,240 | 81,671 tok/s | peak 19.42 GiB
+step   1130/18310 | stable-L2          | tokens   185.1M | loss 3.5677 | lr 6.00e-04 | grad 0.27 | softmax P=10,240 | 81,659 tok/s | peak 19.42 GiB
+step   1140/18310 | stable-L2          | tokens   186.8M | loss 3.5184 | lr 6.00e-04 | grad 0.28 | softmax P=10,240 | 81,662 tok/s | peak 19.42 GiB
+step   1150/18310 | stable-L2          | tokens   188.4M | loss 3.5480 | lr 6.00e-04 | grad 0.27 | softmax P=10,240 | 81,637 tok/s | peak 19.42 GiB
+step   1160/18310 | stable-L2          | tokens   190.1M | loss 3.5379 | lr 6.00e-04 | grad 0.26 | softmax P=10,240 | 81,578 tok/s | peak 19.42 GiB
+step   1170/18310 | stable-L2          | tokens   191.7M | loss 3.5041 | lr 6.00e-04 | grad 0.30 | softmax P=10,240 | 81,538 tok/s | peak 19.42 GiB
+step   1180/18310 | stable-L2          | tokens   193.3M | loss 3.5608 | lr 6.00e-04 | grad 0.29 | softmax P=10,240 | 81,532 tok/s | peak 19.42 GiB
+step   1190/18310 | stable-L2          | tokens   195.0M | loss 3.4956 | lr 6.00e-04 | grad 0.29 | softmax P=10,240 | 81,551 tok/s | peak 19.42 GiB
+step   1200/18310 | stable-L2          | tokens   196.6M | loss 3.5188 | lr 6.00e-04 | grad 0.25 | softmax P=10,240 | 81,529 tok/s | peak 19.42 GiB
+step   1210/18310 | stable-L2          | tokens   198.2M | loss 3.5045 | lr 6.00e-04 | grad 0.29 | softmax P=10,240 | 81,561 tok/s | peak 19.42 GiB
+step   1220/18310 | stable-L2          | tokens   199.9M | loss 3.5416 | lr 6.00e-04 | grad 0.30 | softmax P=10,240 | 81,623 tok/s | peak 19.42 GiB
+step   1230/18310 | stable-L2          | tokens   201.5M | loss 3.5233 | lr 6.00e-04 | grad 0.31 | softmax P=10,240 | 81,621 tok/s | peak 19.42 GiB
+step   1240/18310 | stable-L2          | tokens   203.2M | loss 3.5261 | lr 6.00e-04 | grad 0.29 | softmax P=10,240 | 81,660 tok/s | peak 19.42 GiB
+step   1250/18310 | stable-L2          | tokens   204.8M | loss 3.4990 | lr 6.00e-04 | grad 0.27 | softmax P=10,240 | 81,693 tok/s | peak 19.42 GiB
+  validation L2 loss: 3.7608 | ppl 42.98
+step   1260/18310 | stable-L2          | tokens   206.4M | loss 3.5112 | lr 6.00e-04 | grad 0.27 | softmax P=10,240 | 73,338 tok/s | peak 19.42 GiB
+step   1270/18310 | stable-L2          | tokens   208.1M | loss 3.5332 | lr 6.00e-04 | grad 0.27 | softmax P=10,240 | 81,722 tok/s | peak 19.42 GiB
+step   1280/18310 | stable-L2          | tokens   209.7M | loss 3.5047 | lr 6.00e-04 | grad 0.28 | softmax P=10,240 | 80,572 tok/s | peak 19.42 GiB
+step   1290/18310 | stable-L2          | tokens   211.4M | loss 3.4773 | lr 6.00e-04 | grad 0.25 | softmax P=10,240 | 81,707 tok/s | peak 19.42 GiB
+step   1300/18310 | stable-L2          | tokens   213.0M | loss 3.5116 | lr 6.00e-04 | grad 0.27 | softmax P=10,240 | 81,674 tok/s | peak 19.42 GiB
+step   1310/18310 | stable-L2          | tokens   214.6M | loss 3.5047 | lr 6.00e-04 | grad 0.28 | softmax P=10,240 | 81,759 tok/s | peak 19.42 GiB
+step   1320/18310 | stable-L2          | tokens   216.3M | loss 3.5061 | lr 6.00e-04 | grad 0.27 | softmax P=10,240 | 81,655 tok/s | peak 19.42 GiB
+step   1330/18310 | stable-L2          | tokens   217.9M | loss 3.4649 | lr 6.00e-04 | grad 0.25 | softmax P=10,240 | 81,636 tok/s | peak 19.42 GiB
+step   1340/18310 | stable-L2          | tokens   219.5M | loss 3.5001 | lr 6.00e-04 | grad 0.26 | softmax P=10,240 | 81,772 tok/s | peak 19.42 GiB
+step   1350/18310 | stable-L2          | tokens   221.2M | loss 3.4799 | lr 6.00e-04 | grad 0.25 | softmax P=10,240 | 81,778 tok/s | peak 19.42 GiB
+step   1360/18310 | stable-L2          | tokens   222.8M | loss 3.4485 | lr 6.00e-04 | grad 0.29 | softmax P=10,240 | 81,791 tok/s | peak 19.42 GiB
+step   1370/18310 | stable-L2          | tokens   224.5M | loss 3.4797 | lr 6.00e-04 | grad 0.27 | softmax P=10,240 | 81,760 tok/s | peak 19.42 GiB
+step   1380/18310 | stable-L2          | tokens   226.1M | loss 3.4845 | lr 6.00e-04 | grad 0.31 | softmax P=10,240 | 81,702 tok/s | peak 19.42 GiB
+step   1390/18310 | stable-L2          | tokens   227.7M | loss 3.4686 | lr 6.00e-04 | grad 0.27 | softmax P=10,240 | 81,694 tok/s | peak 19.42 GiB
+step   1400/18310 | stable-L2          | tokens   229.4M | loss 3.4495 | lr 6.00e-04 | grad 0.27 | softmax P=10,240 | 81,732 tok/s | peak 19.42 GiB
+step   1410/18310 | stable-L2          | tokens   231.0M | loss 3.4619 | lr 6.00e-04 | grad 0.35 | softmax P=10,240 | 81,771 tok/s | peak 19.42 GiB
+step   1420/18310 | stable-L2          | tokens   232.7M | loss 3.4590 | lr 6.00e-04 | grad 0.25 | softmax P=10,240 | 81,740 tok/s | peak 19.42 GiB
+step   1430/18310 | stable-L2          | tokens   234.3M | loss 3.4517 | lr 6.00e-04 | grad 0.27 | softmax P=10,240 | 81,738 tok/s | peak 19.42 GiB
+step   1440/18310 | stable-L2          | tokens   235.9M | loss 3.4777 | lr 6.00e-04 | grad 0.47 | softmax P=10,240 | 81,749 tok/s | peak 19.42 GiB
+step   1450/18310 | stable-L2          | tokens   237.6M | loss 3.4786 | lr 6.00e-04 | grad 0.24 | softmax P=10,240 | 81,768 tok/s | peak 19.42 GiB
+step   1460/18310 | stable-L2          | tokens   239.2M | loss 3.4482 | lr 6.00e-04 | grad 0.24 | softmax P=10,240 | 81,798 tok/s | peak 19.42 GiB
+step   1470/18310 | stable-L2          | tokens   240.8M | loss 3.3874 | lr 6.00e-04 | grad 0.27 | softmax P=10,240 | 81,728 tok/s | peak 19.42 GiB
+step   1480/18310 | stable-L2          | tokens   242.5M | loss 3.4465 | lr 6.00e-04 | grad 0.28 | softmax P=10,240 | 81,771 tok/s | peak 19.42 GiB
+step   1490/18310 | stable-L2          | tokens   244.1M | loss 3.4440 | lr 6.00e-04 | grad 0.27 | softmax P=10,240 | 81,770 tok/s | peak 19.42 GiB
+step   1500/18310 | stable-L2          | tokens   245.8M | loss 3.4392 | lr 6.00e-04 | grad 0.26 | softmax P=10,240 | 81,674 tok/s | peak 19.42 GiB
+  validation L2 loss: 3.6927 | ppl 40.15
+step   1510/18310 | stable-L2          | tokens   247.4M | loss 3.4209 | lr 6.00e-04 | grad 0.26 | softmax P=10,240 | 73,299 tok/s | peak 19.42 GiB
+step   1520/18310 | stable-L2          | tokens   249.0M | loss 3.4455 | lr 6.00e-04 | grad 0.27 | softmax P=10,240 | 81,633 tok/s | peak 19.42 GiB
+step   1530/18310 | stable-L2          | tokens   250.7M | loss 3.4491 | lr 6.00e-04 | grad 0.26 | softmax P=10,240 | 81,642 tok/s | peak 19.42 GiB
+step   1540/18310 | stable-L2          | tokens   252.3M | loss 3.3842 | lr 6.00e-04 | grad 0.24 | softmax P=10,240 | 81,738 tok/s | peak 19.42 GiB
+step   1550/18310 | stable-L2          | tokens   254.0M | loss 3.4603 | lr 6.00e-04 | grad 0.29 | softmax P=10,240 | 81,776 tok/s | peak 19.42 GiB
+step   1560/18310 | stable-L2          | tokens   255.6M | loss 3.4619 | lr 6.00e-04 | grad 0.31 | softmax P=10,240 | 81,755 tok/s | peak 19.42 GiB
+step   1570/18310 | stable-L2          | tokens   257.2M | loss 3.4567 | lr 6.00e-04 | grad 0.22 | softmax P=10,240 | 81,752 tok/s | peak 19.42 GiB
+step   1580/18310 | stable-L2          | tokens   258.9M | loss 3.4542 | lr 6.00e-04 | grad 0.31 | softmax P=10,240 | 81,766 tok/s | peak 19.42 GiB
+step   1590/18310 | stable-L2          | tokens   260.5M | loss 3.4470 | lr 6.00e-04 | grad 0.24 | softmax P=10,240 | 81,753 tok/s | peak 19.42 GiB
+step   1600/18310 | stable-L2          | tokens   262.1M | loss 3.4317 | lr 6.00e-04 | grad 0.24 | softmax P=10,240 | 81,777 tok/s | peak 19.42 GiB
+step   1610/18310 | stable-L2          | tokens   263.8M | loss 3.4111 | lr 6.00e-04 | grad 0.27 | softmax P=10,240 | 81,795 tok/s | peak 19.42 GiB
+step   1620/18310 | stable-L2          | tokens   265.4M | loss 3.4079 | lr 6.00e-04 | grad 0.26 | softmax P=10,240 | 81,778 tok/s | peak 19.42 GiB
+step   1630/18310 | stable-L2          | tokens   267.1M | loss 3.4427 | lr 6.00e-04 | grad 0.29 | softmax P=10,240 | 81,732 tok/s | peak 19.42 GiB
+step   1640/18310 | stable-L2          | tokens   268.7M | loss 3.4429 | lr 6.00e-04 | grad 0.26 | softmax P=10,240 | 81,648 tok/s | peak 19.42 GiB
+step   1650/18310 | stable-L2          | tokens   270.3M | loss 3.4094 | lr 6.00e-04 | grad 0.30 | softmax P=10,240 | 81,615 tok/s | peak 19.42 GiB
+step   1660/18310 | stable-L2          | tokens   272.0M | loss 3.4227 | lr 6.00e-04 | grad 0.28 | softmax P=10,240 | 81,665 tok/s | peak 19.42 GiB
+step   1670/18310 | stable-L2          | tokens   273.6M | loss 3.3730 | lr 6.00e-04 | grad 0.30 | softmax P=10,240 | 81,653 tok/s | peak 19.42 GiB
+step   1680/18310 | stable-L2          | tokens   275.3M | loss 3.3681 | lr 6.00e-04 | grad 0.24 | softmax P=10,240 | 81,652 tok/s | peak 19.42 GiB
+step   1690/18310 | stable-L2          | tokens   276.9M | loss 3.4196 | lr 6.00e-04 | grad 0.24 | softmax P=10,240 | 81,699 tok/s | peak 19.42 GiB
+step   1700/18310 | stable-L2          | tokens   278.5M | loss 3.3766 | lr 6.00e-04 | grad 0.25 | softmax P=10,240 | 81,714 tok/s | peak 19.42 GiB
+step   1710/18310 | stable-L2          | tokens   280.2M | loss 3.4017 | lr 6.00e-04 | grad 0.25 | softmax P=10,240 | 81,706 tok/s | peak 19.42 GiB
+step   1720/18310 | stable-L2          | tokens   281.8M | loss 3.3621 | lr 6.00e-04 | grad 0.28 | softmax P=10,240 | 81,706 tok/s | peak 19.42 GiB
+step   1730/18310 | stable-L2          | tokens   283.4M | loss 3.4263 | lr 6.00e-04 | grad 0.25 | softmax P=10,240 | 81,617 tok/s | peak 19.42 GiB
+step   1740/18310 | stable-L2          | tokens   285.1M | loss 3.4227 | lr 6.00e-04 | grad 0.24 | softmax P=10,240 | 81,656 tok/s | peak 19.42 GiB
+step   1750/18310 | stable-L2          | tokens   286.7M | loss 3.3752 | lr 6.00e-04 | grad 0.24 | softmax P=10,240 | 81,724 tok/s | peak 19.42 GiB
+  validation L2 loss: 3.6348 | ppl 37.89
+step   1760/18310 | stable-L2          | tokens   288.4M | loss 3.3906 | lr 6.00e-04 | grad 0.29 | softmax P=10,240 | 73,446 tok/s | peak 19.42 GiB
+step   1770/18310 | stable-L2          | tokens   290.0M | loss 3.3931 | lr 6.00e-04 | grad 0.28 | softmax P=10,240 | 81,835 tok/s | peak 19.42 GiB
+step   1780/18310 | stable-L2          | tokens   291.6M | loss 3.3961 | lr 6.00e-04 | grad 0.27 | softmax P=10,240 | 81,829 tok/s | peak 19.42 GiB
+step   1790/18310 | stable-L2          | tokens   293.3M | loss 3.3836 | lr 6.00e-04 | grad 0.24 | softmax P=10,240 | 81,819 tok/s | peak 19.42 GiB
+step   1800/18310 | stable-L2          | tokens   294.9M | loss 3.4069 | lr 6.00e-04 | grad 0.26 | softmax P=10,240 | 81,823 tok/s | peak 19.42 GiB
+step   1810/18310 | stable-L2          | tokens   296.6M | loss 3.4034 | lr 6.00e-04 | grad 0.24 | softmax P=10,240 | 81,796 tok/s | peak 19.42 GiB
+step   1820/18310 | stable-L2          | tokens   298.2M | loss 3.3935 | lr 6.00e-04 | grad 0.60 | softmax P=10,240 | 81,807 tok/s | peak 19.42 GiB
+step   1830/18310 | stable-L2          | tokens   299.8M | loss 3.3781 | lr 6.00e-04 | grad 0.27 | softmax P=10,240 | 81,717 tok/s | peak 19.42 GiB
+step   1840/18310 | stable-L2          | tokens   301.5M | loss 3.3970 | lr 6.00e-04 | grad 0.25 | softmax P=10,240 | 81,709 tok/s | peak 19.42 GiB
+step   1850/18310 | stable-L2          | tokens   303.1M | loss 3.3961 | lr 6.00e-04 | grad 0.26 | softmax P=10,240 | 81,731 tok/s | peak 19.42 GiB
+step   1860/18310 | stable-L2          | tokens   304.7M | loss 3.3765 | lr 6.00e-04 | grad 0.24 | softmax P=10,240 | 81,727 tok/s | peak 19.42 GiB
+step   1870/18310 | stable-L2          | tokens   306.4M | loss 3.3611 | lr 6.00e-04 | grad 0.26 | softmax P=10,240 | 81,760 tok/s | peak 19.42 GiB
+step   1880/18310 | stable-L2          | tokens   308.0M | loss 3.3818 | lr 6.00e-04 | grad 0.24 | softmax P=10,240 | 81,846 tok/s | peak 19.42 GiB
+step   1890/18310 | stable-L2          | tokens   309.7M | loss 3.3549 | lr 6.00e-04 | grad 0.27 | softmax P=10,240 | 81,840 tok/s | peak 19.42 GiB
+step   1900/18310 | stable-L2          | tokens   311.3M | loss 3.3322 | lr 6.00e-04 | grad 0.24 | softmax P=10,240 | 81,783 tok/s | peak 19.42 GiB
+step   1910/18310 | stable-L2          | tokens   312.9M | loss 3.3699 | lr 6.00e-04 | grad 0.25 | softmax P=10,240 | 81,853 tok/s | peak 19.42 GiB
+step   1920/18310 | stable-L2          | tokens   314.6M | loss 3.3307 | lr 6.00e-04 | grad 0.27 | softmax P=10,240 | 81,821 tok/s | peak 19.42 GiB
+step   1930/18310 | stable-L2          | tokens   316.2M | loss 3.3885 | lr 6.00e-04 | grad 0.24 | softmax P=10,240 | 81,802 tok/s | peak 19.42 GiB
+step   1940/18310 | stable-L2          | tokens   317.8M | loss 3.3935 | lr 6.00e-04 | grad 0.28 | softmax P=10,240 | 81,835 tok/s | peak 19.42 GiB
+step   1950/18310 | stable-L2          | tokens   319.5M | loss 3.3585 | lr 6.00e-04 | grad 0.25 | softmax P=10,240 | 81,846 tok/s | peak 19.42 GiB
+step   1960/18310 | stable-L2          | tokens   321.1M | loss 3.3659 | lr 6.00e-04 | grad 0.26 | softmax P=10,240 | 81,791 tok/s | peak 19.42 GiB
+step   1970/18310 | stable-L2          | tokens   322.8M | loss 3.3297 | lr 6.00e-04 | grad 0.27 | softmax P=10,240 | 81,813 tok/s | peak 19.42 GiB
+step   1980/18310 | stable-L2          | tokens   324.4M | loss 3.3306 | lr 6.00e-04 | grad 0.24 | softmax P=10,240 | 81,835 tok/s | peak 19.42 GiB
+step   1990/18310 | stable-L2          | tokens   326.0M | loss 3.3313 | lr 6.00e-04 | grad 0.29 | softmax P=10,240 | 81,840 tok/s | peak 19.42 GiB
+step   2000/18310 | stable-L2          | tokens   327.7M | loss 3.3340 | lr 6.00e-04 | grad 0.26 | softmax P=10,240 | 81,846 tok/s | peak 19.42 GiB
+  validation L2 loss: 3.5893 | ppl 36.21
+step   2010/18310 | stable-L2          | tokens   329.3M | loss 3.3304 | lr 6.00e-04 | grad 0.26 | softmax P=10,240 | 69,000 tok/s | peak 19.42 GiB
+step   2020/18310 | stable-L2          | tokens   331.0M | loss 3.3139 | lr 6.00e-04 | grad 0.26 | softmax P=10,240 | 81,696 tok/s | peak 19.42 GiB
+step   2030/18310 | stable-L2          | tokens   332.6M | loss 3.3697 | lr 6.00e-04 | grad 0.27 | softmax P=10,240 | 81,751 tok/s | peak 19.42 GiB
+step   2040/18310 | stable-L2          | tokens   334.2M | loss 3.3540 | lr 6.00e-04 | grad 0.23 | softmax P=10,240 | 81,809 tok/s | peak 19.42 GiB
+step   2050/18310 | stable-L2          | tokens   335.9M | loss 3.3820 | lr 6.00e-04 | grad 0.25 | softmax P=10,240 | 81,792 tok/s | peak 19.42 GiB
+step   2060/18310 | stable-L2          | tokens   337.5M | loss 3.3212 | lr 6.00e-04 | grad 0.24 | softmax P=10,240 | 81,750 tok/s | peak 19.42 GiB
+step   2070/18310 | stable-L2          | tokens   339.1M | loss 3.3291 | lr 6.00e-04 | grad 0.25 | softmax P=10,240 | 81,684 tok/s | peak 19.42 GiB
+step   2080/18310 | stable-L2          | tokens   340.8M | loss 3.3583 | lr 6.00e-04 | grad 0.26 | softmax P=10,240 | 81,719 tok/s | peak 19.42 GiB
+step   2090/18310 | stable-L2          | tokens   342.4M | loss 3.3199 | lr 6.00e-04 | grad 0.26 | softmax P=10,240 | 81,732 tok/s | peak 19.42 GiB
+step   2100/18310 | stable-L2          | tokens   344.1M | loss 3.3322 | lr 6.00e-04 | grad 0.26 | softmax P=10,240 | 81,716 tok/s | peak 19.42 GiB
+step   2110/18310 | stable-L2          | tokens   345.7M | loss 3.3753 | lr 6.00e-04 | grad 0.33 | softmax P=10,240 | 81,722 tok/s | peak 19.42 GiB
+step   2120/18310 | stable-L2          | tokens   347.3M | loss 3.3923 | lr 6.00e-04 | grad 0.28 | softmax P=10,240 | 81,748 tok/s | peak 19.42 GiB
+step   2130/18310 | stable-L2          | tokens   349.0M | loss 3.3814 | lr 6.00e-04 | grad 0.29 | softmax P=10,240 | 81,779 tok/s | peak 19.42 GiB
+step   2140/18310 | stable-L2          | tokens   350.6M | loss 3.3257 | lr 6.00e-04 | grad 0.23 | softmax P=10,240 | 81,797 tok/s | peak 19.42 GiB
+step   2150/18310 | stable-L2          | tokens   352.3M | loss 3.3334 | lr 6.00e-04 | grad 0.31 | softmax P=10,240 | 81,741 tok/s | peak 19.42 GiB
+step   2160/18310 | stable-L2          | tokens   353.9M | loss 3.3460 | lr 6.00e-04 | grad 0.27 | softmax P=10,240 | 81,671 tok/s | peak 19.42 GiB
+step   2170/18310 | stable-L2          | tokens   355.5M | loss 3.3300 | lr 6.00e-04 | grad 0.24 | softmax P=10,240 | 81,726 tok/s | peak 19.42 GiB
+step   2180/18310 | stable-L2          | tokens   357.2M | loss 3.3406 | lr 6.00e-04 | grad 0.23 | softmax P=10,240 | 81,744 tok/s | peak 19.42 GiB
+step   2190/18310 | stable-L2          | tokens   358.8M | loss 3.3281 | lr 6.00e-04 | grad 0.24 | softmax P=10,240 | 81,784 tok/s | peak 19.42 GiB
+step   2200/18310 | stable-L2          | tokens   360.4M | loss 3.3493 | lr 6.00e-04 | grad 0.26 | softmax P=10,240 | 81,697 tok/s | peak 19.42 GiB
+step   2210/18310 | stable-L2          | tokens   362.1M | loss 3.3039 | lr 6.00e-04 | grad 0.26 | softmax P=10,240 | 81,680 tok/s | peak 19.42 GiB
+step   2220/18310 | stable-L2          | tokens   363.7M | loss 3.3188 | lr 6.00e-04 | grad 0.25 | softmax P=10,240 | 81,748 tok/s | peak 19.42 GiB
+step   2230/18310 | stable-L2          | tokens   365.4M | loss 3.3252 | lr 6.00e-04 | grad 0.26 | softmax P=10,240 | 81,846 tok/s | peak 19.42 GiB
+step   2240/18310 | stable-L2          | tokens   367.0M | loss 3.3067 | lr 6.00e-04 | grad 0.25 | softmax P=10,240 | 81,802 tok/s | peak 19.42 GiB
+step   2250/18310 | stable-L2          | tokens   368.6M | loss 3.2882 | lr 6.00e-04 | grad 0.26 | softmax P=10,240 | 81,819 tok/s | peak 19.42 GiB
+  validation L2 loss: 3.5499 | ppl 34.81
+step   2260/18310 | stable-L2          | tokens   370.3M | loss 3.3131 | lr 6.00e-04 | grad 0.25 | softmax P=10,240 | 73,476 tok/s | peak 19.42 GiB
+step   2270/18310 | stable-L2          | tokens   371.9M | loss 3.3454 | lr 6.00e-04 | grad 0.23 | softmax P=10,240 | 81,833 tok/s | peak 19.42 GiB
+step   2280/18310 | stable-L2          | tokens   373.6M | loss 3.3560 | lr 6.00e-04 | grad 0.26 | softmax P=10,240 | 81,794 tok/s | peak 19.42 GiB
+step   2290/18310 | stable-L2          | tokens   375.2M | loss 3.3465 | lr 6.00e-04 | grad 0.25 | softmax P=10,240 | 81,814 tok/s | peak 19.42 GiB
+step   2300/18310 | stable-L2          | tokens   376.8M | loss 3.3244 | lr 6.00e-04 | grad 0.27 | softmax P=10,240 | 81,801 tok/s | peak 19.42 GiB
+step   2310/18310 | stable-L2          | tokens   378.5M | loss 3.3108 | lr 6.00e-04 | grad 0.25 | softmax P=10,240 | 81,773 tok/s | peak 19.42 GiB
+step   2320/18310 | stable-L2          | tokens   380.1M | loss 3.3066 | lr 6.00e-04 | grad 0.22 | softmax P=10,240 | 81,834 tok/s | peak 19.42 GiB
+step   2330/18310 | stable-L2          | tokens   381.7M | loss 3.3318 | lr 6.00e-04 | grad 0.24 | softmax P=10,240 | 81,829 tok/s | peak 19.42 GiB
+step   2340/18310 | stable-L2          | tokens   383.4M | loss 3.2709 | lr 6.00e-04 | grad 0.28 | softmax P=10,240 | 81,881 tok/s | peak 19.42 GiB
+step   2350/18310 | stable-L2          | tokens   385.0M | loss 3.3479 | lr 6.00e-04 | grad 0.25 | softmax P=10,240 | 81,868 tok/s | peak 19.42 GiB
+step   2360/18310 | stable-L2          | tokens   386.7M | loss 3.3016 | lr 6.00e-04 | grad 0.27 | softmax P=10,240 | 81,872 tok/s | peak 19.42 GiB
+step   2370/18310 | stable-L2          | tokens   388.3M | loss 3.3163 | lr 6.00e-04 | grad 0.25 | softmax P=10,240 | 81,839 tok/s | peak 19.42 GiB
+step   2380/18310 | stable-L2          | tokens   389.9M | loss 3.3075 | lr 6.00e-04 | grad 0.25 | softmax P=10,240 | 81,761 tok/s | peak 19.42 GiB
+step   2390/18310 | stable-L2          | tokens   391.6M | loss 3.3095 | lr 6.00e-04 | grad 0.28 | softmax P=10,240 | 81,774 tok/s | peak 19.42 GiB
+step   2400/18310 | stable-L2          | tokens   393.2M | loss 3.2967 | lr 6.00e-04 | grad 0.24 | softmax P=10,240 | 81,804 tok/s | peak 19.42 GiB
+step   2410/18310 | stable-L2          | tokens   394.9M | loss 3.3376 | lr 6.00e-04 | grad 0.24 | softmax P=10,240 | 81,839 tok/s | peak 19.42 GiB
+step   2420/18310 | stable-L2          | tokens   396.5M | loss 3.2811 | lr 6.00e-04 | grad 0.31 | softmax P=10,240 | 81,857 tok/s | peak 19.42 GiB
+step   2430/18310 | stable-L2          | tokens   398.1M | loss 3.2932 | lr 6.00e-04 | grad 0.28 | softmax P=10,240 | 81,821 tok/s | peak 19.42 GiB
+step   2440/18310 | stable-L2          | tokens   399.8M | loss 3.2991 | lr 6.00e-04 | grad 0.23 | softmax P=10,240 | 81,825 tok/s | peak 19.42 GiB
+step   2450/18310 | stable-L2          | tokens   401.4M | loss 3.3051 | lr 6.00e-04 | grad 0.23 | softmax P=10,240 | 81,853 tok/s | peak 19.42 GiB
+step   2460/18310 | stable-L2          | tokens   403.0M | loss 3.2869 | lr 6.00e-04 | grad 0.25 | softmax P=10,240 | 81,786 tok/s | peak 19.42 GiB
+step   2470/18310 | stable-L2          | tokens   404.7M | loss 3.2963 | lr 6.00e-04 | grad 0.26 | softmax P=10,240 | 81,803 tok/s | peak 19.42 GiB
+step   2480/18310 | stable-L2          | tokens   406.3M | loss 3.2906 | lr 6.00e-04 | grad 0.27 | softmax P=10,240 | 81,790 tok/s | peak 19.42 GiB
+step   2490/18310 | stable-L2          | tokens   408.0M | loss 3.2993 | lr 6.00e-04 | grad 0.29 | softmax P=10,240 | 79,761 tok/s | peak 19.42 GiB
+step   2500/18310 | stable-L2          | tokens   409.6M | loss 3.2910 | lr 6.00e-04 | grad 0.25 | softmax P=10,240 | 81,742 tok/s | peak 19.42 GiB
+  validation L2 loss: 3.5194 | ppl 33.76
+step   2510/18310 | stable-L2          | tokens   411.2M | loss 3.2681 | lr 6.00e-04 | grad 0.23 | softmax P=10,240 | 73,399 tok/s | peak 19.42 GiB
+step   2520/18310 | stable-L2          | tokens   412.9M | loss 3.2494 | lr 6.00e-04 | grad 0.24 | softmax P=10,240 | 81,808 tok/s | peak 19.42 GiB
+step   2530/18310 | stable-L2          | tokens   414.5M | loss 3.2281 | lr 6.00e-04 | grad 0.25 | softmax P=10,240 | 81,842 tok/s | peak 19.42 GiB
+step   2540/18310 | stable-L2          | tokens   416.2M | loss 3.2924 | lr 6.00e-04 | grad 0.24 | softmax P=10,240 | 81,804 tok/s | peak 19.42 GiB
+step   2550/18310 | stable-L2          | tokens   417.8M | loss 3.3015 | lr 6.00e-04 | grad 0.25 | softmax P=10,240 | 81,791 tok/s | peak 19.42 GiB
+step   2560/18310 | stable-L2          | tokens   419.4M | loss 3.2723 | lr 6.00e-04 | grad 0.24 | softmax P=10,240 | 81,768 tok/s | peak 19.42 GiB
+step   2570/18310 | stable-L2          | tokens   421.1M | loss 3.2869 | lr 6.00e-04 | grad 0.24 | softmax P=10,240 | 81,801 tok/s | peak 19.42 GiB
+step   2580/18310 | stable-L2          | tokens   422.7M | loss 3.2760 | lr 6.00e-04 | grad 0.35 | softmax P=10,240 | 81,767 tok/s | peak 19.42 GiB
+step   2590/18310 | stable-L2          | tokens   424.3M | loss 3.3039 | lr 6.00e-04 | grad 0.22 | softmax P=10,240 | 81,714 tok/s | peak 19.42 GiB
+step   2600/18310 | stable-L2          | tokens   426.0M | loss 3.3062 | lr 6.00e-04 | grad 0.22 | softmax P=10,240 | 81,791 tok/s | peak 19.42 GiB
+step   2610/18310 | stable-L2          | tokens   427.6M | loss 3.2782 | lr 6.00e-04 | grad 0.25 | softmax P=10,240 | 81,853 tok/s | peak 19.42 GiB
+step   2620/18310 | stable-L2          | tokens   429.3M | loss 3.2836 | lr 6.00e-04 | grad 0.24 | softmax P=10,240 | 81,803 tok/s | peak 19.42 GiB
+step   2630/18310 | stable-L2          | tokens   430.9M | loss 3.2603 | lr 6.00e-04 | grad 0.25 | softmax P=10,240 | 81,749 tok/s | peak 19.42 GiB
+step   2640/18310 | stable-L2          | tokens   432.5M | loss 3.2400 | lr 6.00e-04 | grad 0.28 | softmax P=10,240 | 81,746 tok/s | peak 19.42 GiB
+step   2650/18310 | stable-L2          | tokens   434.2M | loss 3.2499 | lr 6.00e-04 | grad 0.25 | softmax P=10,240 | 81,868 tok/s | peak 19.42 GiB
+step   2660/18310 | stable-L2          | tokens   435.8M | loss 3.2731 | lr 6.00e-04 | grad 0.26 | softmax P=10,240 | 81,865 tok/s | peak 19.42 GiB
+step   2670/18310 | stable-L2          | tokens   437.5M | loss 3.2562 | lr 6.00e-04 | grad 0.24 | softmax P=10,240 | 81,779 tok/s | peak 19.42 GiB
+step   2680/18310 | stable-L2          | tokens   439.1M | loss 3.2488 | lr 6.00e-04 | grad 0.24 | softmax P=10,240 | 81,721 tok/s | peak 19.42 GiB
+step   2690/18310 | stable-L2          | tokens   440.7M | loss 3.2570 | lr 6.00e-04 | grad 0.29 | softmax P=10,240 | 81,772 tok/s | peak 19.42 GiB
+step   2700/18310 | stable-L2          | tokens   442.4M | loss 3.2918 | lr 6.00e-04 | grad 0.22 | softmax P=10,240 | 81,800 tok/s | peak 19.42 GiB
+step   2710/18310 | stable-L2          | tokens   444.0M | loss 3.2340 | lr 6.00e-04 | grad 0.24 | softmax P=10,240 | 81,851 tok/s | peak 19.42 GiB
+step   2720/18310 | stable-L2          | tokens   445.6M | loss 3.2437 | lr 6.00e-04 | grad 0.25 | softmax P=10,240 | 81,831 tok/s | peak 19.42 GiB
+step   2730/18310 | stable-L2          | tokens   447.3M | loss 3.2617 | lr 6.00e-04 | grad 0.22 | softmax P=10,240 | 81,777 tok/s | peak 19.42 GiB
+step   2740/18310 | stable-L2          | tokens   448.9M | loss 3.2593 | lr 6.00e-04 | grad 0.28 | softmax P=10,240 | 81,830 tok/s | peak 19.42 GiB
+step   2750/18310 | stable-L2          | tokens   450.6M | loss 3.2671 | lr 6.00e-04 | grad 0.26 | softmax P=10,240 | 81,822 tok/s | peak 19.42 GiB
+  validation L2 loss: 3.4927 | ppl 32.87
+step   2760/18310 | stable-L2          | tokens   452.2M | loss 3.3045 | lr 6.00e-04 | grad 0.31 | softmax P=10,240 | 73,339 tok/s | peak 19.42 GiB
+step   2770/18310 | stable-L2          | tokens   453.8M | loss 3.2744 | lr 6.00e-04 | grad 0.23 | softmax P=10,240 | 81,792 tok/s | peak 19.42 GiB
+step   2780/18310 | stable-L2          | tokens   455.5M | loss 3.2517 | lr 6.00e-04 | grad 0.24 | softmax P=10,240 | 81,833 tok/s | peak 19.42 GiB
+step   2790/18310 | stable-L2          | tokens   457.1M | loss 3.2979 | lr 6.00e-04 | grad 0.25 | softmax P=10,240 | 81,858 tok/s | peak 19.42 GiB
+step   2800/18310 | stable-L2          | tokens   458.8M | loss 3.2949 | lr 6.00e-04 | grad 0.24 | softmax P=10,240 | 81,867 tok/s | peak 19.42 GiB
+step   2810/18310 | stable-L2          | tokens   460.4M | loss 3.2757 | lr 6.00e-04 | grad 0.23 | softmax P=10,240 | 81,893 tok/s | peak 19.42 GiB
+step   2820/18310 | stable-L2          | tokens   462.0M | loss 3.2845 | lr 6.00e-04 | grad 0.23 | softmax P=10,240 | 81,823 tok/s | peak 19.42 GiB
+step   2830/18310 | stable-L2          | tokens   463.7M | loss 3.2449 | lr 6.00e-04 | grad 0.26 | softmax P=10,240 | 81,844 tok/s | peak 19.42 GiB
+step   2840/18310 | stable-L2          | tokens   465.3M | loss 3.2762 | lr 6.00e-04 | grad 0.25 | softmax P=10,240 | 81,838 tok/s | peak 19.42 GiB
+step   2850/18310 | stable-L2          | tokens   466.9M | loss 3.2588 | lr 6.00e-04 | grad 0.26 | softmax P=10,240 | 81,730 tok/s | peak 19.42 GiB
+step   2860/18310 | stable-L2          | tokens   468.6M | loss 3.2362 | lr 6.00e-04 | grad 0.24 | softmax P=10,240 | 81,811 tok/s | peak 19.42 GiB
+step   2870/18310 | stable-L2          | tokens   470.2M | loss 3.2676 | lr 6.00e-04 | grad 0.26 | softmax P=10,240 | 81,810 tok/s | peak 19.42 GiB
+step   2880/18310 | stable-L2          | tokens   471.9M | loss 3.2728 | lr 6.00e-04 | grad 0.27 | softmax P=10,240 | 81,818 tok/s | peak 19.42 GiB
+step   2890/18310 | stable-L2          | tokens   473.5M | loss 3.2425 | lr 6.00e-04 | grad 0.23 | softmax P=10,240 | 81,830 tok/s | peak 19.42 GiB
+step   2900/18310 | stable-L2          | tokens   475.1M | loss 3.2430 | lr 6.00e-04 | grad 0.27 | softmax P=10,240 | 81,795 tok/s | peak 19.42 GiB
+step   2910/18310 | stable-L2          | tokens   476.8M | loss 3.2703 | lr 6.00e-04 | grad 0.23 | softmax P=10,240 | 81,838 tok/s | peak 19.42 GiB
+step   2920/18310 | stable-L2          | tokens   478.4M | loss 3.2578 | lr 6.00e-04 | grad 0.24 | softmax P=10,240 | 81,829 tok/s | peak 19.42 GiB
+step   2930/18310 | stable-L2          | tokens   480.1M | loss 3.3098 | lr 6.00e-04 | grad 0.24 | softmax P=10,240 | 81,749 tok/s | peak 19.42 GiB
+step   2940/18310 | stable-L2          | tokens   481.7M | loss 3.3122 | lr 6.00e-04 | grad 0.28 | softmax P=10,240 | 81,778 tok/s | peak 19.42 GiB
+step   2950/18310 | stable-L2          | tokens   483.3M | loss 3.2110 | lr 6.00e-04 | grad 0.22 | softmax P=10,240 | 81,932 tok/s | peak 19.42 GiB
+step   2960/18310 | stable-L2          | tokens   485.0M | loss 3.2677 | lr 6.00e-04 | grad 0.24 | softmax P=10,240 | 81,934 tok/s | peak 19.42 GiB
+step   2970/18310 | stable-L2          | tokens   486.6M | loss 3.2724 | lr 6.00e-04 | grad 0.26 | softmax P=10,240 | 81,908 tok/s | peak 19.42 GiB
+step   2980/18310 | stable-L2          | tokens   488.2M | loss 3.2618 | lr 6.00e-04 | grad 0.26 | softmax P=10,240 | 81,910 tok/s | peak 19.42 GiB
+step   2990/18310 | stable-L2          | tokens   489.9M | loss 3.2286 | lr 6.00e-04 | grad 0.24 | softmax P=10,240 | 81,897 tok/s | peak 19.42 GiB
+step   3000/18310 | stable-L2          | tokens   491.5M | loss 3.2492 | lr 6.00e-04 | grad 0.25 | softmax P=10,240 | 81,856 tok/s | peak 19.42 GiB
+  validation L2 loss: 3.4714 | ppl 32.18
+step   3010/18310 | stable-L2          | tokens   493.2M | loss 3.2066 | lr 6.00e-04 | grad 0.26 | softmax P=10,240 | 68,904 tok/s | peak 19.42 GiB
+step   3020/18310 | stable-L2          | tokens   494.8M | loss 3.1796 | lr 6.00e-04 | grad 0.22 | softmax P=10,240 | 81,778 tok/s | peak 19.42 GiB
+step   3030/18310 | stable-L2          | tokens   496.4M | loss 3.2164 | lr 6.00e-04 | grad 0.25 | softmax P=10,240 | 81,888 tok/s | peak 19.42 GiB
+step   3040/18310 | stable-L2          | tokens   498.1M | loss 3.2492 | lr 6.00e-04 | grad 0.24 | softmax P=10,240 | 81,830 tok/s | peak 19.42 GiB
+step   3050/18310 | stable-L2          | tokens   499.7M | loss 3.2527 | lr 6.00e-04 | grad 0.26 | softmax P=10,240 | 81,869 tok/s | peak 19.42 GiB
+step   3060/18310 | stable-L2          | tokens   501.4M | loss 3.2668 | lr 6.00e-04 | grad 0.23 | softmax P=10,240 | 81,893 tok/s | peak 19.42 GiB
+step   3070/18310 | stable-L2          | tokens   503.0M | loss 3.2278 | lr 6.00e-04 | grad 0.23 | softmax P=10,240 | 81,866 tok/s | peak 19.42 GiB
+step   3080/18310 | stable-L2          | tokens   504.6M | loss 3.2759 | lr 6.00e-04 | grad 0.28 | softmax P=10,240 | 81,894 tok/s | peak 19.42 GiB
+step   3090/18310 | stable-L2          | tokens   506.3M | loss 3.2483 | lr 6.00e-04 | grad 0.24 | softmax P=10,240 | 81,947 tok/s | peak 19.42 GiB
+step   3100/18310 | stable-L2          | tokens   507.9M | loss 3.2329 | lr 6.00e-04 | grad 0.24 | softmax P=10,240 | 81,885 tok/s | peak 19.42 GiB
+step   3110/18310 | stable-L2          | tokens   509.5M | loss 3.2639 | lr 6.00e-04 | grad 0.26 | softmax P=10,240 | 81,892 tok/s | peak 19.42 GiB
+step   3120/18310 | stable-L2          | tokens   511.2M | loss 3.2341 | lr 6.00e-04 | grad 0.23 | softmax P=10,240 | 81,920 tok/s | peak 19.42 GiB

@@ -1,0 +1,22 @@
+\section{Results}
+\label{sec:results}
+
+\paragraph{Wider PLE.}
+With seed 1337 the candidate reached CE 3.0031 ($-$0.0051 against the control), with seed 1338 3.0078 (+0.0002 against our seed-1338 control; Table~\ref{tab:results}).
+The two-seed mean, $-$0.0025, lies inside the $\pm$0.005 band: by our pre-registered rule the effect of wider PLE is \emph{inconclusive}.
+Changing only the seed moved the control by 0.0006 but the candidate by 0.0046, close to the margin itself, so the seed-1337 gain is most likely seed noise.
+This is our main failure case: with the single seed of our proposal we would have reported a success.
+
+\paragraph{FFN ablation.}
+The FFN arm reached 2.9972, 0.011 below the control and 0.0059 below the candidate: above our pre-set rule, larger than any seed-to-seed change we measured, and it crossed the target first (Figure~\ref{fig:curves}).
+At equal parameters and tokens, capacity used on every token helped more than per-token memory.
+This is a single-seed result, and the ablation uses about 9\% more parameters per token, so it is not an equal-compute comparison.
+
+\paragraph{Benchmarks.}
+On zero-shot HellaSwag, PIQA and ARC (supplied evaluator~\cite{miniple}, based on lm-evaluation-harness) the arms differ by at most 2.2 points (ARC-Easy), below two standard errors~\cite[\S5.4]{goodfellow2016deep} of a difference ($\approx$2.9); the control alone moves by up to 1.3 points between seeds.
+
+\paragraph{Final model and next step.}
+Our final model, as pre-registered, is the PLE-80 candidate, but we claim no improvement, since its gain does not replicate; the best model we trained is the FFN ablation.
+A third seed (1339) for all three arms ($\approx$33 GPU-hours, 9\,\$) would show whether the FFN gap exceeds seed noise.
+Limitations: validation set only (no hidden test set), at most two seeds, a self-chosen margin, and a seed-1337 comparison across two machines.
+Total cost: 53.93 GPU-hours (15.23\,\$), pilots and idle time included.

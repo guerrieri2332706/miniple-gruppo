@@ -1,0 +1,8 @@
+\begin{abstract}
+\textbf{Track A: lower loss at the same token budget.}
+We train a 146.5M-parameter MiniPLE language model from scratch on exactly 2,999,910,400 tokens and ask whether about 10M extra parameters spent on wider per-layer embeddings (PLE, 64$\rightarrow$80 dimensions per layer), which add memory but almost no per-token compute, lower the final full-vocabulary validation cross-entropy (CE) by more than a pre-registered margin of 0.005 relative to the supplied control (CE 3.0082).
+With seed 1337 the candidate passed the margin by only 0.0001; a matched seed-1338 replicate showed no gain (+0.0002 against its own control), so the two-seed mean ($-$0.0025) is inconclusive.
+An ablation that places the same extra parameters in the feed-forward network (FFN) lowered CE by 0.011 (one seed).
+No benchmark difference is distinguishable.
+The whole project used 53.9 GPU-hours on one rented RTX 3090.
+\end{abstract}

@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "status": "filled",
+  "track": "A",
+  "run_name": "candidate_ple80",
+  "hypothesis": "Candidate: enlarging the per-layer embeddings (PLE) from 64 to 80 dimensions per layer adds about 10M parameters that are almost all PLE lookup-table rows (only +553,536 parameters used per token). Hypothesis: at the same 2,999,910,400 training tokens this lowers final full-vocabulary validation CE by more than 0.005 versus the supplied control.",
+  "code_revision_or_patch": "github.com/guerrieri2332706/miniple-gruppo commit e8c2f32 = spindro/miniple-challenge v1.1.0 (9d61d150b88e394cb5d67ce49965136ca7e7f387) plus our patch: --ple-dim/--d-ff options in train.py (defaults 64/3072 = unchanged control, checked on resume), PLE_DIM/D_FF variables in scripts/train.sh, tests/test_ple_dims.py",
+  "command": "PLE_DIM=80 OUT_DIR=runs/candidate_ple80 bash scripts/train.sh",
+  "seed": 1337,
+  "starting_condition": "random initialization (Track A); no pretrained or supplied weights",
+  "base_checkpoint_sha256": null,
+  "inherited_training_tokens": 0,
+  "parameters": {
+    "unique_total_during_training": 156486448,
+    "trainable": 156486448,
+    "active_per_token": 109301968,
+    "auxiliary": 0,
+    "deployed": 156486448
+  },
+  "data": {
+    "manifest": "data/ultrafineweb_3b rebuilt with prepare_data.py and checked with sha256sum --check baselines/3b/data.sha256: all 6 files OK (runs/data_sha256_check.txt), i.e. byte-identical to the supplied control's data (baselines/3b/data_manifest.json); trainer data fingerprint 509100ba5678ec0702bbc426260ed661e5ee5d82e01d35bbc06940a3b2fc9088; preparation took 56 min 12 s (3,372 s, real time measured with the shell's time command; shared by all runs)",
+    "tokenizer_sha256": "78025606dd6a505cd74f4b187866bf5540ee83239131aa2f1ddefdfd2e104272",
+    "validation_sha256": "cd9b0e5cbf20e45922905d249a1dfe397d66abe886aa622d2632eaeb604e81a8",
+    "sources_and_revisions": [
+      "openbmb/Ultra-FineWeb, split en, revision 02c85641e3d19a854be2e09139c25adaa9518063 (L2)",
+      "openbmb/Ultra-FineWeb-L3, config Ultra-FineWeb-L3-en-QA-Synthetic, revision bc3b1ba986fcaef6871b9790a413b16267c2de0f",
+      "openbmb/Ultra-FineWeb-L3, config Ultra-FineWeb-L3-en-Multi-Style-Synthetic, revision bc3b1ba986fcaef6871b9790a413b16267c2de0f"
+    ],
+    "mixture_by_token_count": {
+      "stage1_l2.bin": 1499955200,
+      "decay_l2.bin": 899973120,
+      "decay_l3_qa.bin": 299991040,
+      "decay_l3_style.bin": 299991040
+    },
+    "nonpadding_token_exposures": 2999910400,
+    "replayed_tokens": 0,
+    "auxiliary_prediction_events": 0,
+    "sft_unmasked_response_tokens": null
+  },
+  "training": {
+    "effective_batch_tokens": 163840,
+    "context_length": 2048,
+    "optimizer_and_schedule": "Muon for 2-D hidden matrices (88,289,280 params; peak lr 8e-4, momentum 0.95, 5 Newton-Schulz steps, weight decay 0.1); AdamW for embeddings, PLE table, norms and sinks (68,197,168 params; peak lr 6e-4, betas 0.9/0.95, weight decay 0); gradient clip 1.0. Micro-batch 20 x 4 accumulation x 2,048 tokens. Warmup-stable-decay: 62 warm-up updates (10,158,080 tokens), constant to update 12,817 (2,099,937,280 tokens), then linear decay to zero over 5,493 updates (899,973,120 tokens); 18,310 updates in total. Sampled softmax (PR #360 schedule): 10,240 candidates, 14,336 from update 10,437, full vocabulary from update 12,817. Data: Ultra-FineWeb L2 only until update 9,155 (1,499,955,200 tokens), then 75% L2 / 12.5% L3-QA / 12.5% L3-style, and 50/25/25 during the decay.",
+    "precision": "BF16 autocast for training and evaluation; FP32 parameters and optimizer state; TF32 allowed for FP32 matmuls",
+    "eval_grid_tokens": 40960000,
+    "all_attempts_gpu_hours": 12.52
+  },
+  "evaluation": {
+    "final_ce": 3.003130719065666,
+    "target_ce": 3.0082439556717873,
+    "target_reached": true,
+    "preceding_evaluation": {
+      "step": 17750,
+      "tokens": 2908160000,
+      "loss": 3.0133777484297752,
+      "perplexity": 20.35604152024046,
+      "time_unix": 1796180874.2674942
+    },
+    "qualifying_evaluation": {
+      "step": 18000,
+      "tokens": 2949120000,
+      "loss": 3.0077839344739914,
+      "perplexity": 20.242491496043712,
+      "time_unix": 1796181443.0645778
+    },
+    "actual_evaluation_token_positions": [
+      40960000,
+      81920000,
+      122880000,
+      163840000,
+      204800000,
+      245760000,
+      286720000,
+      327680000,
+      368640000,
+      409600000,
+      450560000,
+      491520000,
+      532480000,
+      573440000,
+      614400000,
+      655360000,
+      696320000,
+      737280000,
+      778240000,
+      819200000,
+      860160000,
+      901120000,
+      942080000,
+      983040000,
+      1024000000,
+      1064960000,
+      1105920000,
+      1146880000,
+      1187840000,
+      1228800000,
+      1269760000,
+      1310720000,
+      1351680000,
+      1392640000,
+      1433600000,
+      1474560000,
+      1515520000,
+      1556480000,
+      1597440000,
+      1638400000,
+      1679360000,
+      1720320000,
+      1761280000,
+      1802240000,
+      1843200000,
+      1884160000,
+      1925120000,
+      1966080000,
+      2007040000,
+      2048000000,
+      2088960000,
+      2129920000,
+      2170880000,
+      2211840000,
+      2252800000,
+      2293760000,
+      2334720000,
+      2375680000,
+      2416640000,
+      2457600000,
+      2498560000,
+      2539520000,
+      2580480000,
+      2621440000,
+      2662400000,
+      2703360000,
+      2744320000,
+      2785280000,
+      2826240000,
+      2867200000,
+      2908160000,
+      2949120000,
+      2990080000,
+      2999910400
+    ],
+    "checkpoint_sha256": "f001db51aab4b5ad97ab60fa1898a559e98ff9b3eb573f1ede8aa3b2b4a36011",
+    "benchmark_outputs": [
+      {
+        "file": "runs/candidate_ple80/evaluation.json",
+        "log": "runs/candidate_ple80/benchmarks.log",
+        "settings": "scripts/evaluate.py, zero-shot, no --limit, batch 8",
+        "dataset_revisions": {
+          "Rowan/hellaswag": "218ec52e09a7e7462a5400043bb9a69a41d06b76",
+          "baber/piqa": "142f6d7367fd9877f0fb3b5734ea6a545f54cdd1",
+          "allenai/ai2_arc": "210d026faf9955653af8916fad021475a3f00453"
+        },
+        "hellaswag_acc_norm": 0.33061143198566023,
+        "piqa_acc": 0.6490750816104461,
+        "arc_easy_acc": 0.5244107744107744,
+        "arc_challenge_acc_norm": 0.26023890784982934
+      },
+      {
+        "file": "runs/candidate_ple80/validation.json",
+        "log": "runs/candidate_ple80/validation.log",
+        "settings": "scripts/evaluate_loss.py, batch 20, BF16, flash attention, liger loss"
+      }
+    ],
+    "task_specific_outputs": [],
+    "test_set_status": "No held-out test set was used or seen. All CE values are on the public frozen validation set (development-set results); benchmarks are the standard zero-shot sets."
+  },
+  "timing": {
+    "definition": "Track A is an equal-token comparison; timing is reported for information only. training_start_to_target_seconds = time_unix of the qualifying scheduled validation minus time_unix of the trainer's first 'start' event in metrics.jsonl (wall clock, includes evaluations, checkpoint writes and, for a resumed run, downtime and restart compilation). The launcher was not timed, so process_to_target_seconds is not available.",
+    "process_to_target_seconds": null,
+    "training_start_to_target_seconds": 37886.6,
+    "compile_cache_policy": "Not controlled: default TorchInductor/Triton cache locations, never cleared; runs executed one after another on the same instance after the pilots, so the cache was probably warm. Compilation is included in all timings.",
+    "segments_and_interruptions": [
+      {
+        "segment": 1,
+        "start_time_unix": 1796143556.4335825,
+        "end_time_unix": 1796182153.5096626,
+        "duration_seconds": 38597.1
+      }
+    ],
+    "preprocessing_seconds": 3372,
+    "peak_allocated_gib": 19.48,
+    "peak_reserved_gib": null
+  },
+  "environment": {
+    "gpu_model_and_uuid": "NVIDIA GeForce RTX 3090 24 GB (one GPU), Vast.ai instance 63487263, PCI bus 00000000:82:00.0; UUID not recorded",
+    "gpu_power_clock_policy": "Provider defaults, not changed by us: persistence mode on, power cap 325 W, compute mode Default; GPU used exclusively by our runs",
+    "driver_cuda_pytorch": "NVIDIA driver 615.71.10 (CUDA UMD 13.4); PyTorch 2.8.0+cu128; Triton 3.4.0; FlashAttention 2.8.3.post1; Liger-Kernel 0.8.4; Python 3.12.13",
+    "package_versions_file": "runs/environment.txt (python -V, pip freeze, nvidia-smi), captured on 2 Dec 2026 after installing requirements-eval.txt",
+    "cpu_ram_storage": "AMD EPYC 7452 (about 11 vCPUs allocated), 100 GB instance disk; RAM not recorded",
+    "compile_and_thread_settings": "torch.compile(mode='max-autotune-no-cudagraphs', dynamic=False); OMP_NUM_THREADS=4 and TORCHINDUCTOR_COMPILE_THREADS=4 (scripts/train.sh defaults); torch.set_float32_matmul_precision('high')"
+  },
+  "correctness_checks": [
+    "scripts/check_starter.py: PASS",
+    "Unit tests on the GPU instance: 35/35 OK at commit e8c2f32; tests/test_ple_dims.py 7/7 OK and check_starter PASS at commit ece1602",
+    "Parameter count printed by the trainer: 156,486,448 (Muon 88,289,280, AdamW 68,197,168), as in the proposal",
+    "Training data: sha256sum --check baselines/3b/data.sha256 -> all 6 files OK (1 and 2 Dec 2026)",
+    "Environment parity: the supplied control checkpoint re-evaluated on our GPU with scripts/evaluate_loss.py gave 3.0082439556717873 (identical); its four benchmarks re-run with scripts/evaluate.py were identical to every digit (runs/control_rerun)",
+    "Final validation CE from the trainer equals scripts/evaluate_loss.py exactly (3.003130719065666); validation and tokenizer SHA256 match the protocol",
+    "Checkpoint SHA256 recomputed after download to our PC: identical to the value computed on the GPU (runs/checkpoints.sha256)"
+  ],
+  "limitations": [
+    "Development-set results on the public frozen validation set; no held-out test set.",
+    "Two seeds for the control and the candidate, one for the FFN ablation: results are preliminary. Control seed-to-seed difference 0.00064 CE, candidate 0.00464 CE.",
+    "Verdict with the pre-registered 0.005 threshold: candidate minus control = -0.00511 (seed 1337), +0.00017 (seed 1338), mean -0.00247 -> inconclusive. Ablation minus control (seed 1337) = -0.01099; candidate minus ablation (seed 1337) = +0.00588 -> the wider FFN helped more.",
+    "Benchmark differences between arms (0.05-2.2 points) are of the same size as the control's seed-to-seed variation and within the standard errors; no benchmark difference is distinguishable.",
+    "Timing not controlled for speed comparisons: launcher not timed, compile cache probably warm, GPU UUID and peak reserved memory not recorded (peak allocated memory is from train.log).",
+    "all_attempts_gpu_hours counts this run (10.72 h) plus its pilot (1.8 h). Whole project: 53.93 GPU-hours on one rented RTX 3090 (15.23 $ billed), including setup, data preparation, idle time, pilots, evaluations and the interrupted ablation segment; see the ledger.",
+    "runs/environment.txt was captured after installing the evaluation packages (requirements-eval.txt, 2 Dec 2026 ~17:00). This run was trained before it, with the same environment minus those packages (e.g. python-dateutil was 4.0.0 instead of 2.9.0.post0)."
+  ]
+}
