@@ -1,4 +1,85 @@
-# MiniPLE: small language models, measurable improvements
+# MiniPLE Challenge – Track A: wider per-layer embeddings (PLE 64 → 80)
+
+**Group:** Daniela Madonna (2332770), Alessia Manfredi (2333310), Margherita Guerrieri (2332706), Matteo Schirru (2333311).
+Course: Fundamentals of Data Science, Sapienza, Prof. Indro Spinelli.
+
+**Report:** [report_latex/main.pdf](report_latex/main.pdf)
+
+This repository is our copy of the course assignment [spindro/miniple-challenge](https://github.com/spindro/miniple-challenge) at **v1.1.0** (commit `9d61d150b88e394cb5d67ce49965136ca7e7f387`), with our experiment added. The original assignment text is kept unchanged [further down this page](#original-assignment-readme).
+
+## Question and result
+
+Track A: lower validation loss at the same budget of 2,999,910,400 training tokens, from random weights.
+We asked whether about 10M extra parameters are better spent on **wider per-layer embeddings** (PLE 64 → 80: memory, almost no extra compute per token) or on a **wider feed-forward network** (FFN 3,072 → 3,504: compute on every token). Pre-registered success margin: CE at least 0.005 below the control.
+
+| Run | Seed | Parameters | Final validation CE | ΔCE vs control (same seed) |
+|---|---:|---:|---:|---:|
+| Control (supplied, not trained by us) | 1337 | 146,496,016 | 3.00824 | – |
+| Control | 1338 | 146,496,016 | 3.00761 | – |
+| Candidate, PLE 80 | 1337 | 156,486,448 | 3.00313 | −0.00511 |
+| Candidate, PLE 80 | 1338 | 156,486,448 | 3.00777 | +0.00017 |
+| Ablation, FFN 3,504 | 1337 | 156,449,296 | 2.99725 | −0.01099 |
+
+**Verdict.** Wider PLE: **inconclusive** (two-seed mean −0.00247, inside the ±0.005 margin; the seed-1337 gain did not repeat). Wider FFN: better than both (one seed only, preliminary). Benchmarks (HellaSwag, PIQA, ARC-Easy, ARC-Challenge): no distinguishable difference. Total cost: 53.93 GPU-hours on one rented RTX 3090 (15.23 $).
+
+## Where things are
+
+| What | Where |
+|---|---|
+| Report (2 pages + references) | [`report_latex/main.pdf`](report_latex/main.pdf), LaTeX source in `report_latex/` |
+| Proposal (written before the runs) | [`templates/PROPOSAL.md`](templates/PROPOSAL.md) |
+| Experiment ledger: all runs, failed pilots, GPU hours, changes to the plan | [`results/LEDGER.md`](results/LEDGER.md) |
+| Raw results of each run (`metrics.jsonl`, `result.json`, `validation.json`, `evaluation.json`, logs) | `results/runs/<run name>/` |
+| Data check, environment, checkpoint hashes | `results/runs/data_sha256_check.txt`, `results/runs/environment.txt`, `results/runs/checkpoints.sha256` |
+| Figure 1 of the report and the script that made it | `report_latex/figures/` |
+
+The `presentation/` folder contains the instructor's challenge slides, not our presentation.
+
+The `result.json` files write paths as `runs/...`, as on the GPU machine; in this repository the same files are in `results/runs/...`.
+
+## What we changed in the code
+
+Only these files differ from v1.1.0 (besides the documents and results above):
+
+- `train.py`: two new options, `--ple-dim` (default 64) and `--d-ff` (default 3072). With the defaults the model is the unchanged control. On `--resume` the trainer stops if the sizes do not match the checkpoint.
+- `scripts/train.sh`: environment variables `PLE_DIM`, `D_FF` and `SEED` (defaults 64, 3072, 1337) passed to `train.py`.
+- `tests/test_ple_dims.py`: checks parameter counts of the three arms, the defaults, the launcher and a checkpoint round trip (CPU only).
+- `pilota_cpu.py`: our CPU check run before renting the GPU (parameter counts, causality, save/reload, a tiny training run). Run it with `python pilota_cpu.py`.
+
+## How to reproduce
+
+On a Linux machine with one RTX 3090, following `docs/SETUP.md`:
+
+```bash
+git clone https://github.com/guerrieri2332706/miniple-gruppo.git
+cd miniple-gruppo
+bash scripts/install.sh
+source .venv/bin/activate
+python -m unittest discover -s tests -v
+python -u prepare_data.py --out-dir data/ultrafineweb_3b
+(cd data/ultrafineweb_3b && sha256sum --check ../../baselines/3b/data.sha256)
+
+# the runs (about 10.7 GPU-hours each)
+PLE_DIM=80 OUT_DIR=runs/candidate_ple80 bash scripts/train.sh
+D_FF=3504  OUT_DIR=runs/ablation_ff3504 bash scripts/train.sh
+SEED=1338  OUT_DIR=runs/control_seed1338 bash scripts/train.sh
+SEED=1338 PLE_DIM=80 OUT_DIR=runs/candidate_ple80_seed1338 bash scripts/train.sh
+
+# evaluation of one run
+python scripts/evaluate_loss.py --checkpoint runs/candidate_ple80/final_l3_mix.pt
+python scripts/evaluate.py --checkpoint runs/candidate_ple80/final_l3_mix.pt
+```
+
+The control with seed 1337 is the supplied one (`miniple-3b.pt`, release v1.1.0): it can be reused because all our rebuilt data files matched `baselines/3b/data.sha256`.
+
+## Checkpoints
+
+The final checkpoints (about 1.4 GB each) are not in Git. Their SHA256 values are in `results/runs/checkpoints.sha256` and in `results/LEDGER.md`. **Download:** the four checkpoints of our runs are available from the group on request (the supplied seed-1337 control is `miniple-3b.pt` in [release v1.1.0](https://github.com/spindro/miniple-challenge/releases/tag/v1.1.0)). To check and evaluate a downloaded file, put it in `runs/<run name>/final_l3_mix.pt`, compare it with `sha256sum`, then run the evaluation commands above. The evaluation scripts read the model sizes from the checkpoint, so no extra option is needed.
+
+---
+
+# Original assignment README
+
 
 Build and test an improvement to a **146,496,016-parameter language model** on **one NVIDIA RTX 3090 (24 GB)**. Choose one main track, state a hypothesis, run controlled experiments, and explain what the evidence supports. A well-explained negative result is a valid research outcome.
 
