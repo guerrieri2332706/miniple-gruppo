@@ -31,6 +31,7 @@ We asked whether about 10M extra parameters are better spent on **wider per-laye
 | Experiment ledger: all runs, failed pilots, GPU hours, changes to the plan | [`results/LEDGER.md`](results/LEDGER.md) |
 | Raw results of each run (`metrics.jsonl`, `result.json`, `validation.json`, `evaluation.json`, logs) | `results/runs/<run name>/` |
 | Data check, environment, checkpoint hashes | `results/runs/data_sha256_check.txt`, `results/runs/environment.txt`, `results/runs/checkpoints.sha256` |
+| Training CE by phase (10,240 / 14,336 candidates, full softmax) and validation CE, one plot per run, made with `loss_plots.py` | `results/losses_<run name>.png` (supplied control: `baselines/3b/losses.png`) |
 | Figure 1 of the report and the script that made it | `report_latex/figures/` |
 
 The `presentation/` folder contains the instructor's challenge slides, not our presentation.
