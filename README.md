@@ -10,7 +10,7 @@ This repository is our copy of the course assignment [spindro/miniple-challenge]
 ## Question and result
 
 Track A: lower validation loss at the same budget of 2,999,910,400 training tokens, from random weights.
-We asked whether about 10M extra parameters are better spent on **wider per-layer embeddings** (PLE 64 → 80: memory, almost no extra compute per token) or on a **wider feed-forward network** (FFN 3,072 → 3,504: compute on every token). Pre-registered success margin: CE at least 0.005 below the control.
+We asked whether about 10M extra parameters are better spent on **wider per-layer embeddings** (PLE 64 → 80: memory, almost no extra compute per token) or on a **wider feed-forward network** (FFN 3,072 → 3,504: compute on every token). Pre-registered success margin: CE more than 0.005 below the control.
 
 | Run | Seed | Parameters | Final validation CE | ΔCE vs control (same seed) |
 |---|---:|---:|---:|---:|
@@ -67,8 +67,11 @@ SEED=1338  OUT_DIR=runs/control_seed1338 bash scripts/train.sh
 SEED=1338 PLE_DIM=80 OUT_DIR=runs/candidate_ple80_seed1338 bash scripts/train.sh
 
 # evaluation of one run
-python scripts/evaluate_loss.py --checkpoint runs/candidate_ple80/final_l3_mix.pt
-python scripts/evaluate.py --checkpoint runs/candidate_ple80/final_l3_mix.pt
+python scripts/evaluate_loss.py --checkpoint runs/candidate_ple80/final_l3_mix.pt \
+  --data-dir baselines/validation --batch-size 20 --out runs/candidate_ple80/validation.json
+python -m pip install -r requirements-eval.txt
+python scripts/evaluate.py --checkpoint runs/candidate_ple80/final_l3_mix.pt \
+  --data-dir baselines/validation --batch-size 8 --out runs/candidate_ple80/evaluation.json
 ```
 
 The control with seed 1337 is the supplied one (`miniple-3b.pt`, release v1.1.0): it can be reused because all our rebuilt data files matched `baselines/3b/data.sha256`.
