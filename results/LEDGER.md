@@ -14,7 +14,7 @@ GPU: one RTX 3090 (24 GB) rented on Vast.ai (instance 63487263) at 0.282 $/h, sw
 |---|---|---:|---:|---|---:|---:|---:|---|
 | control (supplied, `baselines/3b`) | none | 1337 | 18,310 | instructor's run | 10.58* | 3.0082440 | – | reused, not trained by us |
 | `control_rerun` | none | 1337 | – | 1 Dec | in setup | 3.0082440 | 0 | supplied checkpoint re-evaluated on our GPU: CE and benchmarks identical |
-| `pilot_ple80` | PLE 64 → 80 | 1337 | 3,120 | 1 Dec 14:57 → 16:46 | 1.80 | – | – | meant to stop at 1,000; stopped by hand at 3,120 (the `status` file still says "training") |
+| `pilot_ple80` | PLE 64 → 80 | 1337 | 3,120 | 1 Dec 14:57 → 16:46 | 1.80 | – | – | meant to stop at 1,000; stopped by hand at 3,120 |
 | `pilot_ff3504` | FFN 3,072 → 3,504 | 1337 | 1,000 | 1 Dec 16:54 → 17:33 | 0.80 | – | – | stopped by hand with Ctrl+C after update 1,000, as planned (`status`: failed, exit 130) |
 | `candidate_ple80` | PLE 64 → 80 | 1337 | 18,310 | 1 Dec 17:45 → 2 Dec 04:29 | 10.72 | 3.0031307 | −0.00511 | complete |
 | `ablation_ff3504` | FFN 3,072 → 3,504 | 1337 | 18,310 | 2 Dec 04:29 → 16:22 | 11.89 | 2.9972491 | −0.01099 | complete; stopped by mistake near update 7,970 and resumed from update 7,000 |
