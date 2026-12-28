@@ -78,7 +78,7 @@ The control with seed 1337 is the supplied one (`miniple-3b.pt`, release v1.1.0)
 
 ## Checkpoints
 
-The final checkpoints (about 1.4 GB each) are not in Git. Their SHA256 values are in `results/runs/checkpoints.sha256` and in `results/LEDGER.md`. **Download:** the four checkpoints of our runs are available from the group on request (the supplied seed-1337 control is `miniple-3b.pt` in [release v1.1.0](https://github.com/spindro/miniple-challenge/releases/tag/v1.1.0)). To check and evaluate a downloaded file, put it in `runs/<run name>/final_l3_mix.pt`, compare it with `sha256sum`, then run the evaluation commands above. The evaluation scripts read the model sizes from the checkpoint, so no extra option is needed.
+The final checkpoints (about 1.4 GB each) are not in Git. Their SHA256 values are in `results/runs/checkpoints.sha256` and in `results/LEDGER.md`. **Download:** [Google Drive folder](https://drive.google.com/drive/folders/1Ar60lioebxyUGhF1PNFG70KJaQEzhjx2?usp=drive_link), one file per run, named `<run>_final_l3_mix.pt` (the supplied seed-1337 control is `miniple-3b.pt` in [release v1.1.0](https://github.com/spindro/miniple-challenge/releases/tag/v1.1.0)). To check and evaluate a downloaded file, rename it to `final_l3_mix.pt` and put it in `runs/<run name>/`, compare it with `sha256sum`, then run the evaluation commands above. The evaluation scripts read the model sizes from the checkpoint, so no extra option is needed.
 
 ---
 
